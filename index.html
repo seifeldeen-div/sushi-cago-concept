@@ -139,7 +139,8 @@ h2{font-size:clamp(30px,5.4vw,58px);font-weight:700;line-height:1.25}
   width:min(100%,860px);aspect-ratio:16/9;pointer-events:none;overflow:hidden;border-radius:22px;
   border:1px solid rgba(255,246,234,.28);background:#2a040b;
   box-shadow:0 44px 80px rgba(0,0,0,.50)}
-.craft-stage video{width:100%;height:100%;object-fit:cover;display:block}
+.craft-stage canvas{width:100%;height:100%;display:block;
+  background:url('assets/video/reveal-poster.webp') center/cover no-repeat}
 .craft-progress{grid-column:1;grid-row:2;z-index:8;
   display:flex;align-items:center;gap:14px;direction:ltr;width:100%}
 .craft-progress span{font-family:var(--display);font-size:12.5px;letter-spacing:.3em;color:#ffb3ab}
@@ -393,9 +394,8 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
       <p class="lead">اسكرول على مهلك وشوف القطع وهي بتتفتح، والصوص والتوبيكو بيكملوا اللوحة لحد آخر قطعة.</p>
     </div>
     <div class="craft-stage" id="craftStage">
-      <video id="revealVideo" src="assets/video/reveal-1.5s.mp4" poster="assets/video/reveal-poster.webp"
-        muted playsinline preload="auto" disablepictureinpicture
-        aria-label="فيديو رول سوشي بيتقطع ويتفتح مع السكرول"></video>
+      <canvas id="revealCanvas" width="864" height="486" role="img"
+        aria-label="رول سوشي بيتقطع ويتفتح مع السكرول"></canvas>
     </div>
     <div class="craft-progress" aria-hidden="true">
       <span>SCROLL</span>
@@ -802,37 +802,55 @@ if(hasGsap && window.ScrollTrigger && !reduced){
     gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',
       scrollTrigger:{trigger:el,start:'top 86%'}});
   });
-  /* story: reveal video scrubbed by scroll over a short pinned distance.
-     Nothing autoplays: stopping freezes the frame, scrolling up reverses. */
-  var revealVideo=document.getElementById('revealVideo');
+  /* story: reveal frames scrubbed by scroll over a short pinned distance.
+     The 1.5s clip is pre-rendered as a 36-frame sprite sheet drawn on canvas
+     (like the hero's image/transform motion) instead of video seeking, which
+     stuttered. Nothing moves on its own: stopping freezes the frame after
+     the light lerp settles, scrolling up reverses exactly. */
+  var revealCanvas=document.getElementById('revealCanvas');
   var craftBar=document.getElementById('craftBar');
-  if(revealVideo){
-    var targetTime=0, shownTime=-1, scrubRaf=null;
-    function applyScrub(){
+  if(revealCanvas){
+    var FRAMES=36, COLS=6, FW=864, FH=486;
+    var rctx=revealCanvas.getContext('2d');
+    var sprite=new Image();
+    var framesReady=false, rTarget=0, rShown=0, drawnFrame=-1, scrubRaf=null, lastTs=0;
+    function drawFrame(p){
+      if(!framesReady) return;
+      var f=Math.round(Math.min(Math.max(p,0),1)*(FRAMES-1));
+      if(f===drawnFrame) return;
+      drawnFrame=f;
+      rctx.drawImage(sprite,(f%COLS)*FW,Math.floor(f/COLS)*FH,FW,FH,0,0,FW,FH);
+      window.__revealState={progress:rTarget,shown:rShown,frame:f,totalFrames:FRAMES,framesReady:true};
+    }
+    function scrubTick(ts){
       scrubRaf=null;
-      if(revealVideo.readyState>=1 && Math.abs(targetTime-shownTime)>0.001){
-        shownTime=targetTime;
-        try{ revealVideo.currentTime=targetTime; }catch(e){}
-      }
+      var dt=lastTs?Math.max(0,Math.min(ts-lastTs,50)):16.7; lastTs=ts;
+      /* same inertia smoothing as the hero conveyor */
+      var k=1-Math.exp(-dt/95);
+      rShown+=(rTarget-rShown)*k;
+      rShown=Math.min(Math.max(rShown,0),1);
+      if(Math.abs(rTarget-rShown)<0.0005) rShown=rTarget;
+      drawFrame(rShown);
+      if(rShown!==rTarget) scrubRaf=requestAnimationFrame(scrubTick);
+      else lastTs=0;
     }
     function queueScrub(p){
-      var d=revealVideo.duration||5;
-      /* quantize to the video's 24fps frame grid: seeking more often than
-         the frame rate only burns decode time without changing the picture */
-      targetTime=Math.round(Math.min(Math.max(p,0),1)*(d-0.04)*24)/24;
-      if(craftBar) craftBar.style.width=(p*100)+'%';
-      window.__revealState={progress:p,targetTime:targetTime};
-      if(scrubRaf===null) scrubRaf=requestAnimationFrame(applyScrub);
+      rTarget=Math.min(Math.max(p,0),1);
+      if(craftBar) craftBar.style.width=(rTarget*100)+'%';
+      if(!window.__revealState) window.__revealState={progress:rTarget,frame:0,totalFrames:FRAMES,framesReady:framesReady};
+      else window.__revealState.progress=rTarget;
+      if(scrubRaf===null) scrubRaf=requestAnimationFrame(scrubTick);
     }
-    revealVideo.pause();
-    revealVideo.addEventListener('loadedmetadata',function(){
-      queueScrub(window.__revealState?window.__revealState.progress:0);
+    sprite.onload=function(){
+      framesReady=true;
+      rShown=rTarget; drawFrame(rShown);
       ScrollTrigger.refresh();
-    });
+    };
+    sprite.src='assets/video/reveal-sprite.webp';
     ScrollTrigger.create({
       trigger:'#storyPin',start:'top top',
       end:function(){ return '+='+(window.innerWidth<820?450:550); },
-      scrub:0.35,pin:true,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:1,
+      scrub:true,pin:true,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:1,
       onUpdate:function(self){ queueScrub(self.progress); },
       onRefresh:function(self){ queueScrub(self.progress); }
     });
@@ -844,10 +862,15 @@ if(hasGsap && window.ScrollTrigger && !reduced){
     scrollTrigger:{trigger:'#rollWrap',start:'top 78%'}});
 }else{
   document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; });
-  var rv=document.getElementById('revealVideo');
-  if(rv){
-    var showFinal=function(){ try{ rv.currentTime=Math.max((rv.duration||5)-0.05,0); }catch(e){} };
-    if(rv.readyState>=1) showFinal(); else rv.addEventListener('loadedmetadata',showFinal);
+  var rc=document.getElementById('revealCanvas');
+  if(rc){
+    /* reduced motion / no GSAP: one static final frame, no pin, no scrub */
+    var spr=new Image();
+    spr.onload=function(){
+      rc.getContext('2d').drawImage(spr,5*864,5*486,864,486,0,0,864,486);
+      window.__revealState={progress:1,frame:35,totalFrames:36,framesReady:true};
+    };
+    spr.src='assets/video/reveal-sprite.webp';
   }
 }
 
