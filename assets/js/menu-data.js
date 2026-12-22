@@ -2,20 +2,20 @@
    الأصناف الأربعة الأصلية من جرد الموقع الأصلي أولًا في كل تصنيف،
    وباقي الأصناف placeholders لحد ما توصل الداتا الحقيقية. المنيو للعرض فقط من غير أسعار. */
 window.SC_CATS=[
- {id:'boxes',ar:'بوكسات',en:'BOXES',word:'BOXES',color:'#c9d464',
-  bg:['#4b1a2e','#2f0f1d','#2f0f1d'],sectionBg:['#4b1a2e','#2f0f1d'],
+ {id:'boxes',ar:'بوكسات',en:'BOXES',word:'BOXES',color:'#c29116',
+  bg:['#a57b12','#5a223d','#2e111f'],sectionBg:['#501e35','#1b0a12'],
   desc:'بوكسات مشاركة جاهزة للسفرة: افتح، وزّع على الكل، واستانس.'},
- {id:'rolls',ar:'رولز',en:'ROLLS',word:'ROLLS',color:'#f2c84b',
-  bg:['#0f5a43','#0a3f2f','#0a3f2f'],sectionBg:['#0f5a43','#0a3f2f'],
+ {id:'rolls',ar:'رولز',en:'ROLLS',word:'ROLLS',color:'#d39e17',
+  bg:['#b68814','#87650f','#302405'],sectionBg:['#87650f','#231a04'],
   desc:'رولز مقرمشة وكلاسيكية، من الأتلانتا دايناميت لحد الميدنايت.'},
  {id:'noodles',ar:'نودلز',en:'NOODLES',word:'NOODLES',color:'#f2c84b',
-  bg:['#4b1a2e','#2f0f1d','#2f0f1d'],sectionBg:['#4b1a2e','#2f0f1d'],
+  bg:['#778a2b','#627224','#21260c'],sectionBg:['#596721','#1a1e0a'],
   desc:'نودلز مقلية على النار بالخضار، تكمل السفرة جنب السوشي.'},
  {id:'poke',ar:'بوكي',en:'POKE',word:'POKE',color:'#c9d464',
-  bg:['#0f5a43','#0a3f2f','#0a3f2f'],sectionBg:['#0f5a43','#0a3f2f'],
+  bg:['#15825e','#0c4a35','#052218'],sectionBg:['#0c4a35','#051e16'],
   desc:'بولات بوكي طازجة بالتونة والسلمون والخضار والفواكه. بوكي يناسب الكشتة.'},
  {id:'sides',ar:'أطباق جانبية',en:'SIDES',word:'SIDES',color:'#e6f1d0',
-  bg:['#4b1a2e','#2f0f1d','#2f0f1d'],sectionBg:['#4b1a2e','#2f0f1d'],
+  bg:['#7d2f54','#4b2939','#260e1a'],sectionBg:['#4b2939','#1e0b14'],
   desc:'إضافات صغيرة تفتح النفس وتكمل السفرة.'}
 ];
 window.SC_ITEMS=[
