@@ -278,6 +278,53 @@ footer a{opacity:.94}footer a:hover{opacity:1}
   .card:hover{transform:none}.card:hover .card-media img{transform:none}
   .add-btn:hover{transform:none}
 }
+
+/* ---------- MOBILE MENU ---------- */
+.mnav-btn{display:none}
+.mnav{display:none}
+@media(max-width:1120px){
+  .mnav-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid rgba(20,16,13,.14);
+    background:var(--cream);box-shadow:0 6px 18px rgba(0,0,0,.30);transition:transform .22s,box-shadow .22s}
+  .mnav-btn:hover{transform:translateY(-1px);background:#fffaf0;box-shadow:0 9px 24px rgba(0,0,0,.36)}
+  .mnav-btn:active{transform:scale(.95)}
+  .mnav-btn span{display:block;width:19px;height:2.4px;border-radius:2px;background:var(--ink)}
+  .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:120;overflow:hidden;
+    background:var(--mnav-bg);color:var(--cream);
+    padding:calc(14px + env(safe-area-inset-top)) clamp(20px,6vw,44px) calc(26px + env(safe-area-inset-bottom));
+    visibility:hidden;opacity:0;transform:translateY(-14px);
+    transition:opacity .38s ease,transform .38s cubic-bezier(.2,.85,.3,1),visibility 0s linear .38s}
+  .mnav.open{visibility:visible;opacity:1;transform:none;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.85,.3,1)}
+  .mnav-ghost{position:absolute;inset-inline:0;bottom:-.16em;direction:ltr;text-align:center;pointer-events:none;
+    font-family:var(--display);font-size:clamp(96px,30vw,190px);line-height:1;letter-spacing:.02em;
+    color:rgba(255,246,234,.13);white-space:nowrap}
+  .mnav-head{position:relative;display:flex;align-items:center;justify-content:space-between}
+  .mnav-logo{font-family:var(--display);font-size:19px;letter-spacing:.08em;direction:ltr;line-height:1;color:var(--cream)}
+  .mnav-logo small{display:block;font-family:var(--body);font-size:10.5px;font-weight:400;letter-spacing:0;direction:rtl;text-align:right;opacity:.75;margin-top:3px}
+  .mnav-close{position:relative;width:48px;height:48px;flex:none;border-radius:50%;border:1.5px solid rgba(20,16,13,.14);
+    background:var(--cream);box-shadow:0 6px 18px rgba(0,0,0,.30);transition:transform .22s}
+  .mnav-close:active{transform:scale(.95)}
+  .mnav-close span{position:absolute;top:50%;left:50%;width:19px;height:2.4px;border-radius:2px;background:var(--ink)}
+  .mnav-close span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
+  .mnav-close span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
+  .mnav-links{position:relative;margin-top:clamp(26px,6vh,54px);display:flex;flex-direction:column;overflow-y:auto}
+  .mnav-links a{display:flex;align-items:baseline;gap:16px;padding:13px 2px;
+    font-size:clamp(30px,8.4vw,42px);font-weight:700;line-height:1.25;color:var(--cream);
+    border-bottom:1px solid rgba(255,246,234,.20);
+    opacity:0;transform:translateY(20px);
+    transition:opacity .45s ease,transform .45s cubic-bezier(.2,.85,.3,1)}
+  .mnav.open .mnav-links a{opacity:.92;transform:none;transition-delay:calc(70ms + var(--i)*60ms)}
+  .mnav-links a .n{font-family:var(--display);font-weight:400;font-size:14px;letter-spacing:.14em;direction:ltr;color:var(--mnav-accent)}
+  .mnav-links a.on{opacity:1;color:var(--mnav-accent)}
+  .mnav-links a.on::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--mnav-accent);align-self:center;flex:none}
+  .mnav-foot{position:relative;margin-top:auto;padding-top:22px;font-size:13.5px;opacity:.85}
+}
+html.mnav-lock,html.mnav-lock body{overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+  .mnav,.mnav.open,.mnav-links a,.mnav.open .mnav-links a{transition:none}
+  .mnav{transform:none}
+  .mnav-links a{opacity:.92;transform:none}
+}
 </style>
 </head>
 <body>
@@ -292,10 +339,26 @@ footer a{opacity:.94}footer a:hover{opacity:1}
     <a href="about.html">قصتنا</a>
     <a href="branches.html">الفروع</a>
   </div>
-  <div class="nav-actions">
+  <div class="nav-actions"><button class="mnav-btn" id="mnavBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog"><span class="cart-label">سفرتي</span> <span class="cart-count" id="cartCount">0</span></button>
   </div>
 </nav>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="قائمة التنقل" aria-hidden="true" style="--mnav-bg:linear-gradient(160deg,#c94a1c,#8e1224);--mnav-accent:#ffd9a8">
+  <div class="mnav-ghost" aria-hidden="true">CAGO</div>
+  <div class="mnav-head">
+    <a class="mnav-logo" href="index.html">SUSHI CAGO<small>سوشي كاجو</small></a>
+    <button class="mnav-close" id="mnavClose" type="button" aria-label="إغلاق القائمة"><span></span><span></span></button>
+  </div>
+  <div class="mnav-links" role="navigation" aria-label="روابط الموقع">
+    <a href="index.html" style="--i:0"><span class="n">01</span>الرئيسية</a>
+    <a href="menu.html" class="on" aria-current="page" style="--i:1"><span class="n">02</span>المنيو</a>
+    <a href="table.html" style="--i:2"><span class="n">03</span>جهز سفرتك</a>
+    <a href="share.html" style="--i:3"><span class="n">04</span>بوكسات المشاركة</a>
+    <a href="about.html" style="--i:4"><span class="n">05</span>قصتنا</a>
+    <a href="branches.html" style="--i:5"><span class="n">06</span>الفروع</a>
+  </div>
+  <div class="mnav-foot">سوشي أمريكي بروح الداينر — افتح البوكس، وزّع على الكل، واستانس</div>
+</div>
 
 <main id="itemMain"></main>
 
@@ -658,6 +721,42 @@ document.querySelectorAll('.reveal').forEach(function(el){rev.observe(el);});
 /* ---------- INIT ---------- */
 renderCount(false); renderDrawer();
 if(new URLSearchParams(location.search).get('cart')==='1') openDrawer();
+})();
+</script>
+
+<script>
+/* ---------- MOBILE MENU ---------- */
+(function(){
+  var btn=document.getElementById('mnavBtn'), menu=document.getElementById('mnav'),
+      closeBtn=document.getElementById('mnavClose');
+  if(!btn||!menu||!closeBtn) return;
+  function setOpen(open){
+    menu.classList.toggle('open',open);
+    menu.setAttribute('aria-hidden',open?'false':'true');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
+    document.documentElement.classList.toggle('mnav-lock',open);
+    if(window.lenis){ if(open){window.lenis.stop();}else{window.lenis.start();} }
+    if(open){ closeBtn.focus(); } else { btn.focus(); }
+  }
+  btn.addEventListener('click',function(){ setOpen(!menu.classList.contains('open')); });
+  closeBtn.addEventListener('click',function(){ setOpen(false); });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){ setOpen(false); });
+  });
+  document.addEventListener('keydown',function(e){
+    if(!menu.classList.contains('open')) return;
+    if(e.key==='Escape'){ setOpen(false); return; }
+    if(e.key==='Tab'){
+      var f=menu.querySelectorAll('a[href],button');
+      var first=f[0], last=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>1120 && menu.classList.contains('open')) setOpen(false);
+  });
 })();
 </script>
 </body>
