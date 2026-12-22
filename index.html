@@ -112,10 +112,9 @@ section{position:relative}
 h2{font-size:clamp(30px,5.4vw,58px);font-weight:700;line-height:1.25}
 .lead{font-weight:300;font-size:clamp(15px,1.8vw,18px);line-height:1.9;opacity:.85}
 
-/* ---------- STORY: preparation, in the site identity (crimson world + cream) ----------
-   One editorial grid: a fixed text column (section head -> chapter -> details ->
-   progress, all on the same axis) beside a fixed image column. Nothing floats
-   in a corner; chapter swaps only replace text inside the same cells. */
+/* ---------- STORY: scroll-scrubbed reveal video (crimson world + cream) ----------
+   One editorial grid: fixed text column beside the video stage. The video is
+   bound entirely to scroll over a short pinned distance; nothing autoplays. */
 .story{overflow:hidden;color:var(--cream);
   background:
     linear-gradient(180deg,#09090d 0%,rgba(9,9,13,0) 16%),
@@ -125,76 +124,41 @@ h2{font-size:clamp(30px,5.4vw,58px);font-weight:700;line-height:1.25}
 .story-pin{position:relative;z-index:1;height:100svh;overflow:hidden;
   --craft-pad:clamp(24px,4.5vw,64px);--craft-gap:clamp(40px,4.5vw,64px);
   display:grid;max-width:1400px;margin:0 auto;
-  padding:96px var(--craft-pad) 36px;
-  grid-template-columns:minmax(330px,400px) minmax(0,1fr);
-  grid-template-rows:auto minmax(0,1fr) auto;
-  column-gap:var(--craft-gap);row-gap:28px}
-.craft-word{display:none}
-/* text column, row 1: section head */
-.craft-head{grid-column:1;grid-row:1;align-self:start;pointer-events:none}
+  padding:96px var(--craft-pad) 40px;
+  grid-template-columns:minmax(320px,400px) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;
+  column-gap:var(--craft-gap);row-gap:28px;align-items:center}
+.reveal-word{position:absolute;top:50%;inset-inline-end:-.04em;transform:translateY(-50%);
+  direction:ltr;font-family:var(--display);font-size:clamp(120px,19vw,300px);line-height:1;
+  color:rgba(255,246,234,.07);white-space:nowrap;pointer-events:none;z-index:0}
+.craft-head{grid-column:1;grid-row:1;align-self:center;pointer-events:none;position:relative;z-index:2}
 .craft-head .kicker{color:#ffb3ab;font-size:12px}
-.craft-head h2{font-size:clamp(30px,3.2vw,42px);line-height:1.2;margin-top:8px}
-.craft-head .lead{font-size:14.5px;line-height:1.8;opacity:.85;margin-top:8px;max-width:34ch}
-/* image column: fixed cell spanning all rows, vertically centred */
-.craft-stage{position:relative;grid-column:2;grid-row:1/4;align-self:center;justify-self:center;z-index:2;
-  width:min(100%,800px);max-height:100%;aspect-ratio:3/2;pointer-events:none;overflow:hidden;border-radius:22px;
-  border:1px solid rgba(255,246,234,.28);
+.craft-head h2{font-size:clamp(34px,3.6vw,50px);line-height:1.2;margin-top:10px}
+.craft-head .lead{font-size:15.5px;line-height:1.85;opacity:.88;margin-top:12px;max-width:34ch}
+.craft-stage{position:relative;grid-column:2;grid-row:1;align-self:center;justify-self:center;z-index:2;
+  width:min(100%,860px);aspect-ratio:16/9;pointer-events:none;overflow:hidden;border-radius:22px;
+  border:1px solid rgba(255,246,234,.28);background:#2a040b;
   box-shadow:0 44px 80px rgba(0,0,0,.50)}
-.craft-stage .scene{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
-.craft-stage .scene:first-child{opacity:1}
-.craft-stage .scene img{width:100%;height:100%;object-fit:cover;display:block}
-/* text column, row 2: every chapter occupies the exact same cell */
-.asm-panel{grid-column:1;grid-row:2;z-index:5;pointer-events:none;opacity:0;visibility:hidden;
-  display:flex;flex-direction:column;min-height:0}
-.asm-panel:first-of-type{opacity:1;visibility:visible}
-.chapter-tag{font-family:var(--display);direction:ltr;text-align:right;color:#ffb3ab;
-  font-size:15px;letter-spacing:.22em}
-.chapter-text h3{font-size:clamp(32px,3.4vw,44px);font-weight:700;line-height:1.2;margin:10px 0 10px}
-.chapter-text p{font-weight:300;line-height:1.85;opacity:.92;font-size:15.5px;max-width:36ch;min-height:3.7em}
-/* stage details: integrated into the same column, pinned to its foot so the
-   block never moves between chapters; hairline rows instead of a floating card */
-.spec{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,246,234,.28);
-  direction:ltr;text-align:left}
-.spec .spec-title{font-family:var(--display);font-size:11px;letter-spacing:.3em;color:#ffb3ab}
-.spec .counter{display:flex;align-items:baseline;gap:7px;margin:6px 0 2px;color:var(--cream)}
-.spec .counter b{font-family:var(--display);font-weight:400;font-size:clamp(42px,4.2vw,58px);line-height:1;
-  font-variant-numeric:tabular-nums}
-.spec .counter span{font-family:var(--display);font-size:16px;letter-spacing:.1em;color:#ffb3ab}
-.spec .counter-label{font-size:11px;letter-spacing:.22em;color:rgba(255,246,234,.62);text-transform:uppercase}
-.spec .rows{margin-top:14px;border-top:1px solid rgba(255,246,234,.16);padding-top:12px;display:grid;gap:7px}
-.spec .rows div{display:flex;justify-content:space-between;gap:22px;font-size:11px;letter-spacing:.14em}
-.spec .rows dt{color:rgba(255,246,234,.55)}
-.spec .rows dd{color:var(--cream);font-weight:600;text-align:right}
-/* text column, row 3: progress aligned to the same axis and width */
-.craft-progress{grid-column:1;grid-row:3;z-index:8;
+.craft-stage video{width:100%;height:100%;object-fit:cover;display:block}
+.craft-progress{grid-column:1;grid-row:2;z-index:8;
   display:flex;align-items:center;gap:14px;direction:ltr;width:100%}
 .craft-progress span{font-family:var(--display);font-size:12.5px;letter-spacing:.3em;color:#ffb3ab}
 .craft-progress .ruler{position:relative;flex:1;height:3px;border-radius:99px;background:rgba(255,246,234,.28)}
 .craft-progress .ruler b{position:absolute;left:0;top:0;height:100%;width:0;border-radius:99px;background:var(--cream)}
 @media(max-width:1100px){
-  .story-pin{grid-template-columns:minmax(300px,340px) minmax(0,1fr)}
+  .story-pin{grid-template-columns:minmax(290px,340px) minmax(0,1fr)}
 }
 @media(max-width:820px){
-  .story-pin{--craft-pad:20px;padding:82px var(--craft-pad) calc(24px + env(safe-area-inset-bottom));
+  .story-pin{--craft-pad:20px;padding:86px var(--craft-pad) calc(26px + env(safe-area-inset-bottom));
     grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto auto minmax(0,1fr) auto;
-    row-gap:18px}
-  .craft-word{display:none}
-  .craft-head{grid-column:1;grid-row:1}
-  .craft-head h2{font-size:28px;margin-top:6px}
-  .craft-head .lead{font-size:13.5px;margin-top:6px}
-  .craft-stage{grid-column:1;grid-row:2;width:100%}
-  .asm-panel{grid-column:1;grid-row:3}
-  .chapter-tag{font-size:13px}
-  .chapter-text h3{font-size:30px;margin:8px 0}
-  .chapter-text p{font-size:14.5px;max-width:42ch;min-height:0}
-  .spec{padding-top:14px;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}
-  .spec .spec-title{grid-column:1/3}
-  .spec .counter b{font-size:40px}
-  .spec .rows{margin:0;border:0;padding:0}
-  .spec .rows div{font-size:10px;letter-spacing:.08em;gap:12px}
-  .spec .rows dd{white-space:nowrap}
-  .craft-progress{grid-column:1;grid-row:4}
+    grid-template-rows:auto auto auto;align-content:center;
+    row-gap:22px}
+  .reveal-word{font-size:34vw;top:16%}
+  .craft-head{grid-column:1;grid-row:1;align-self:start}
+  .craft-head h2{font-size:32px;margin-top:8px}
+  .craft-head .lead{font-size:14.5px;margin-top:8px}
+  .craft-stage{grid-column:1;grid-row:2;width:100%;border-radius:18px}
+  .craft-progress{grid-column:1;grid-row:3}
 }
 /* ---------- INGREDIENTS ---------- */
 .ingredients{background:#f6ebdd;color:var(--ink);overflow:hidden;padding:110px clamp(16px,5vw,64px) 90px}
@@ -314,17 +278,9 @@ footer .flogo{font-family:var(--display);direction:ltr;font-size:19px;letter-spa
 
 .reveal{opacity:0;transform:translateY(36px)}
 .no-motion .reveal{opacity:1;transform:none}
-.no-motion .story-pin{display:block;height:auto;overflow:visible;padding:110px 0 70px}
-.no-motion .craft-stage{position:relative;margin:36px auto 10px;
-  width:min(92vw,700px);aspect-ratio:auto;overflow:visible;border:0;box-shadow:none}
-.no-motion .craft-stage .scene{position:relative;inset:auto;opacity:1;margin-bottom:14px;
-  border:1px solid rgba(255,246,234,.28);border-radius:18px;overflow:hidden}
-.no-motion .craft-stage .scene img{height:auto}
-.no-motion .asm-panel{opacity:1;visibility:visible;max-width:560px;
-  padding:26px clamp(20px,5vw,64px) 0}
-.no-motion .spec{margin-top:18px}
-.no-motion .craft-head{padding:0 clamp(20px,5vw,64px)}
-.no-motion .craft-progress,.no-motion .craft-word{display:none}
+.no-motion .story-pin{display:block;height:auto;overflow:visible;padding:110px clamp(20px,5vw,64px) 70px}
+.no-motion .craft-stage{margin:34px auto 0;width:min(92vw,860px)}
+.no-motion .craft-progress{display:none}
 
 /* ---------- MOBILE MENU ---------- */
 .mnav-btn{display:none}
@@ -427,94 +383,24 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 </header>
 </div>
 
-<!-- STORY: sushi assembly -->
+<!-- STORY: scroll-scrubbed reveal video -->
 <section class="story" id="story">
   <div class="story-pin" id="storyPin">
-    <div class="craft-word" aria-hidden="true">CRAFT</div>
+    <div class="reveal-word" aria-hidden="true">REVEAL</div>
     <div class="craft-head">
-      <div class="kicker">The Craft</div>
-      <h2>من البحر… لطبقك</h2>
-      <p class="lead">اسكرول وشوف الرول بيتحضر مرحلة مرحلة.</p>
+      <div class="kicker">The Reveal</div>
+      <h2>الرول بيتفتح قدامك</h2>
+      <p class="lead">اسكرول على مهلك وشوف القطع وهي بتتفتح، والصوص والتوبيكو بيكملوا اللوحة لحد آخر قطعة.</p>
     </div>
-    <div class="craft-stage" id="craftStage" aria-label="مراحل تحضير رول السوشي الحقيقية مع السكرول">
-      <figure class="scene"><img src="assets/img/craft-1-nori.webp" alt="ورقة نوري على حصيرة خيزران"></figure>
-      <figure class="scene"><img src="assets/img/craft-2-rice.webp" alt="أرز سوشي متفرد فوق النوري"></figure>
-      <figure class="scene"><img src="assets/img/craft-3-filling.webp" alt="سالمون وأفوكادو وخيار في خط الحشو فوق الأرز"></figure>
-      <figure class="scene"><img src="assets/img/craft-4-rolling.webp" alt="حصيرة الخيزران بتلف حوالين الرول"></figure>
-      <figure class="scene"><img src="assets/img/craft-5-final.webp" alt="رول سوشي متقطع 8 قطع باينة طبقاته الداخلية"></figure>
+    <div class="craft-stage" id="craftStage">
+      <video id="revealVideo" src="assets/video/reveal.mp4" poster="assets/video/reveal-poster.webp"
+        muted playsinline preload="auto" disablepictureinpicture
+        aria-label="فيديو رول سوشي بيتقطع ويتفتح مع السكرول"></video>
     </div>
-
-    <article class="asm-panel" data-panel="0">
-      <div class="chapter-text">
-        <div class="chapter-tag">01 — THE RICE</div>
-        <h3>النوري والأرز</h3>
-        <p>ورقة نوري محمصة، وفوقها أرز متبل بخل الأرز بطبقة مظبوطة بالمللي — لا تقيلة ولا خفيفة.</p>
-      </div>
-      <aside class="spec" aria-label="مواصفات مرحلة الأرز">
-        <div class="spec-title">STAGE DETAILS</div>
-        <div><div class="counter"><b data-count="36">36</b><span>°C</span></div>
-        <div class="counter-label">Rice Temperature</div></div>
-        <dl class="rows">
-          <div><dt>SEASONING</dt><dd>RICE VINEGAR</dd></div>
-          <div><dt>NORI</dt><dd>TOASTED</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <article class="asm-panel" data-panel="1">
-      <div class="chapter-text">
-        <div class="chapter-tag">02 — THE FILLING</div>
-        <h3>الحشو في مكانه</h3>
-        <p>سالمون وأفوكادو وخيار مترتبين في خط حشو واحد فوق الأرز، زي ما الشيف بيجهزه بالظبط قبل اللف.</p>
-      </div>
-      <aside class="spec" aria-label="مواصفات مرحلة السمك">
-        <div class="spec-title">STAGE DETAILS</div>
-        <div><div class="counter"><b data-count="3">3</b><span>MM</span></div>
-        <div class="counter-label">Slice Thickness</div></div>
-        <dl class="rows">
-          <div><dt>FILLING</dt><dd>SALMON · AVO · CUCUMBER</dd></div>
-          <div><dt>CUT</dt><dd>SAME DAY</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <article class="asm-panel" data-panel="2">
-      <div class="chapter-text">
-        <div class="chapter-tag">03 — THE ROLL</div>
-        <h3>اللف بالحصيرة</h3>
-        <p>حصيرة الخيزران بتقفل حوالين الرول بضغط مظبوط، عشان كل قطعة تطلع متماسكة ومتوازنة.</p>
-      </div>
-      <aside class="spec" aria-label="مواصفات مرحلة اللف">
-        <div class="spec-title">STAGE DETAILS</div>
-        <div><div class="counter"><b data-count="60">60</b><span>%</span></div>
-        <div class="counter-label">Rice Ratio</div></div>
-        <dl class="rows">
-          <div><dt>MAT</dt><dd>BAMBOO</dd></div>
-          <div><dt>ROLL</dt><dd>MAKI</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <article class="asm-panel" data-panel="3">
-      <div class="chapter-text">
-        <div class="chapter-tag">04 — THE SERVE</div>
-        <h3>التقطيع والتقديم</h3>
-        <p>تقطيع نضيف يكشف الطبقات الداخلية، مع توبيكو وخط مايونيز رفيع على قد الطعم.</p>
-      </div>
-      <aside class="spec" aria-label="مواصفات مرحلة التقديم">
-        <div class="spec-title">STAGE DETAILS</div>
-        <div><div class="counter"><b data-count="8">8</b><span>PCS</span></div>
-        <div class="counter-label">Pieces Per Roll</div></div>
-        <dl class="rows">
-          <div><dt>KNIFE</dt><dd>SINGLE STROKE</dd></div>
-          <div><dt>PLATE</dt><dd>BLACK STONE</dd></div>
-        </dl>
-      </aside>
-    </article>
     <div class="craft-progress" aria-hidden="true">
-      <span id="craftNow">01</span>
+      <span>SCROLL</span>
       <div class="ruler"><b id="craftBar"></b></div>
-      <span>04</span>
+      <span>8 PCS</span>
     </div>
   </div>
 </section>
@@ -916,58 +802,41 @@ if(hasGsap && window.ScrollTrigger && !reduced){
     gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',
       scrollTrigger:{trigger:el,start:'top 86%'}});
   });
-  /* story: sushi assembly — layers build up with scroll (burger-reference) */
-  var panels=[].slice.call(document.querySelectorAll('#storyPin .asm-panel'));
-  var counterFrom=[92,12,0,0];
-  var craftBar=document.getElementById('craftBar'), craftNow=document.getElementById('craftNow');
-  var scenes=[].slice.call(document.querySelectorAll('#craftStage .scene'));
-  panels.forEach(function(pn,i){ if(i>0) gsap.set(pn,{autoAlpha:0}); });
-  var craftTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{
-    trigger:'#storyPin',start:'top top',
-    end:function(){ return '+='+(window.innerWidth<820?2600:3600); },
-    scrub:0.55,pin:true,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:1,
-    onUpdate:function(self){
-      craftBar.style.width=(self.progress*100)+'%';
-      var idx=self.progress<0.28?0:self.progress<0.48?1:self.progress<0.68?2:3;
-      craftNow.textContent='0'+(idx+1);
-      window.__craftState={progress:self.progress,chapter:idx};
+  /* story: reveal video scrubbed by scroll over a short pinned distance.
+     Nothing autoplays: stopping freezes the frame, scrolling up reverses. */
+  var revealVideo=document.getElementById('revealVideo');
+  var craftBar=document.getElementById('craftBar');
+  if(revealVideo){
+    var targetTime=0, shownTime=-1, scrubRaf=null;
+    function applyScrub(){
+      scrubRaf=null;
+      if(revealVideo.readyState>=1 && Math.abs(targetTime-shownTime)>0.001){
+        shownTime=targetTime;
+        try{ revealVideo.currentTime=targetTime; }catch(e){}
+      }
     }
-  }});
-  function panelSwap(i,t){
-    craftTl.to(panels[i].querySelector('.chapter-text'),{opacity:0,y:-34,duration:.32,ease:'power2.in'},t)
-           .to(panels[i].querySelector('.spec'),{opacity:0,y:-18,duration:.32,ease:'power2.in'},t)
-           .to(panels[i],{autoAlpha:0,duration:.4},t+.05)
-           .to(panels[i+1],{autoAlpha:1,duration:.4},t+.1)
-           .fromTo(panels[i+1].querySelector('.chapter-text'),{opacity:0,y:44},{opacity:1,y:0,duration:.45,ease:'power2.out'},t+.14)
-           .fromTo(panels[i+1].querySelector('.spec'),{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:'power2.out'},t+.22);
+    function queueScrub(p){
+      var d=revealVideo.duration||5;
+      /* quantize to the video's 24fps frame grid: seeking more often than
+         the frame rate only burns decode time without changing the picture */
+      targetTime=Math.round(Math.min(Math.max(p,0),1)*(d-0.04)*24)/24;
+      if(craftBar) craftBar.style.width=(p*100)+'%';
+      window.__revealState={progress:p,targetTime:targetTime};
+      if(scrubRaf===null) scrubRaf=requestAnimationFrame(applyScrub);
+    }
+    revealVideo.pause();
+    revealVideo.addEventListener('loadedmetadata',function(){
+      queueScrub(window.__revealState?window.__revealState.progress:0);
+      ScrollTrigger.refresh();
+    });
+    ScrollTrigger.create({
+      trigger:'#storyPin',start:'top top',
+      end:function(){ return '+='+(window.innerWidth<820?1050:1400); },
+      scrub:0.35,pin:true,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:1,
+      onUpdate:function(self){ queueScrub(self.progress); },
+      onRefresh:function(self){ queueScrub(self.progress); }
+    });
   }
-  function counter(i,t){
-    var el=panels[i].querySelector('[data-count]');
-    var obj={v:counterFrom[i]};
-    craftTl.to(obj,{v:parseFloat(el.getAttribute('data-count')),duration:.95,ease:'power1.out',
-      onUpdate:function(){ el.textContent=String(Math.round(obj.v)); }},t);
-  }
-  function sceneIn(i,t){
-    craftTl.fromTo(scenes[i],{opacity:0,scale:1.07},{opacity:1,scale:1,duration:.75,ease:'power1.inOut'},t);
-  }
-  /* //01 nori on the mat, then rice spread over it */
-  craftTl.fromTo(scenes[0],{scale:1.07},{scale:1,duration:1.7,ease:'power1.out'},0);
-  counter(0,.35);
-  sceneIn(1,.8);
-  /* //02 filling line: salmon, avocado, cucumber */
-  panelSwap(0,1.85);
-  sceneIn(2,1.95);
-  counter(1,2.1);
-  /* //03 rolling with the bamboo mat */
-  panelSwap(1,3.15);
-  sceneIn(3,3.25);
-  counter(2,3.4);
-  /* //04 final roll, cleanly cut */
-  panelSwap(2,4.45);
-  sceneIn(4,4.55);
-  counter(3,4.7);
-  craftTl.to(scenes[4],{scale:1.04,duration:.9,ease:'power1.out'},5.3)
-         .to({},{duration:.35},6.2);
   /* callouts pop in */
   gsap.fromTo('.callout',{opacity:0,scale:.6,y:24},{opacity:1,scale:1,y:0,duration:.7,stagger:.13,ease:'back.out(1.7)',
     scrollTrigger:{trigger:'#rollWrap',start:'top 72%'}});
@@ -975,6 +844,11 @@ if(hasGsap && window.ScrollTrigger && !reduced){
     scrollTrigger:{trigger:'#rollWrap',start:'top 78%'}});
 }else{
   document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; });
+  var rv=document.getElementById('revealVideo');
+  if(rv){
+    var showFinal=function(){ try{ rv.currentTime=Math.max((rv.duration||5)-0.05,0); }catch(e){} };
+    if(rv.readyState>=1) showFinal(); else rv.addEventListener('loadedmetadata',showFinal);
+  }
 }
 
 /* ---------- MENU ---------- */
