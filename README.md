@@ -15,10 +15,10 @@ python -m http.server 8000
 
 Then open http://localhost:8000/ in the browser.
 
-Note on URLs: the clean URLs (`/menu`, `/table`, `/share`, `/about`, `/branches`,
+Note on URLs: the clean URLs (`/menu`, `/share`, `/about`, `/branches`,
 `/item?id=cago-box`) work on Vercel via `vercel.json` (`cleanUrls`). A plain
 local static server does not rewrite them, so locally open the files directly:
-`menu.html`, `table.html`, `share.html`, `about.html`, `branches.html`,
+`menu.html`, `share.html`, `about.html`, `branches.html`,
 `item.html?id=cago-box`. In-page links already point at the `.html` files, so
 navigation works the same locally and in production.
 - Old design untouched: https://sushi-cago.vercel.app/
@@ -27,7 +27,7 @@ navigation works the same locally and in production.
 - Hero (revised 2026-12-21 per Tomas feedback): simplified composition (smaller hero plate, filled giant word, 3 small floating ingredients, no hint pill/arrows/autoplay); conveyor motion is continuous and driven by the page scroll itself (sticky hero over a tall wrapper, progress = scroll position with lerp smoothing), so touchpad wheel, touch scroll and horizontal drag all move the same progress; background/word/ingredients/dish info crossfade with progress.
 
 ## Placeholders to replace with real data
-Menu items/prices (marked demo on page), WhatsApp order link, address, opening hours, social links, logo, real product photos if provided.
+Approved menu items and contents, delivery-platform links, address, opening hours, social links, and real product photos if provided. The site is showcase-only: no prices, invoice, cart, table builder, or ordering.
 
 ## Phase 2 — Google Flow AI video shots (if client approves direction)
 1. Hero: salmon fillet being sliced in slow motion, knife gliding, dark red background — 5–6s, scroll-scrub into the story section or muted loop behind hero word.
@@ -65,3 +65,5 @@ Keep each clip ≤ ~2MB (720p, no audio) for mobile; current image+GSAP version 
 - Cart button icon removal (2026-12-22 per Tomas screenshot "شيل الايكون دي"): cloche SVG icon + its `.cart-ico` CSS removed from the header "سفرتي" button on all 7 pages; solid cream pill, bold label, circular counter states/pop and behaviour (drawer subpages, /table link home, sc-table sync) unchanged. Verified desktop 1440 + mobile 390 header screenshots at count 0 and seeded counts (3 menu / 1 branches), drawer opens, no overflow/console errors. Deployed production READY (dpl_2AiUCNis3PZEUspqv9pdcBjExAdU) via upload_file SHA refs + create_deployment; all 7 live routes 200, live HTML hash-matches local, no cart-ico in live files.
 
 - Branches steps line removal (2026-12-22 per Tomas screenshot "شيل الخط دة خالص مش محتاجة"): horizontal progress line between the numbered step dots removed entirely (track, fill element, --sp scroll-fill JS/CSS); numbered dots and step cards unchanged with clean alignment, about-page timeline untouched. Verified desktop 1440x900 + mobile 390x844 screenshots, overflow 0, no console errors. Deployed production READY (dpl_5xeLWveq7XhM2NJdPDBfagXnd5aE), live /branches 200 and hash-matches local.
+
+- Showcase-only update (2026-12-23 per Tomas/client): removed prices, invoice/receipt, cart/drawer/counters, add controls, direct ordering, and the Build Your Table experience. Remaining pages are home, menu, item details, sharing boxes, story/contact, and branches/delivery-platform information. `table.html` is now only a redirect to `menu.html` so old links do not break. Delivery is via Keeta, Deliveroo, Noon, Talabat, and Careem; platform links are added only when real links arrive.

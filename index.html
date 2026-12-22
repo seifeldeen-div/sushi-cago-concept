@@ -38,18 +38,12 @@ nav.solid{background:rgba(30,16,22,.9);padding-top:11px;padding-bottom:11px;
 .nav-cta{border:1px solid rgba(248,241,227,.55);border-radius:999px;padding:7px 18px;font-size:13.5px;font-weight:600;background:transparent;color:var(--cream);transition:.25s}
 .nav-cta:hover{background:var(--cream);color:var(--ink)}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(30,16,22,.14);
-  border-radius:999px;padding:6px 7px;padding-inline-start:15px;font-size:15px;font-weight:700;line-height:1;
-  background:var(--cream);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.30);
-  transition:transform .22s,box-shadow .22s,background .22s,border-color .22s}
-.cart-btn:hover{transform:translateY(-1px);background:#f8f1e3;box-shadow:0 9px 24px rgba(0,0,0,.36)}
-.cart-btn:active{transform:scale(.97)}
-.cart-btn.has-items{border-color:#c29116;box-shadow:0 6px 20px rgba(194,145,22,.45)}
-.cart-count{direction:ltr;font-family:var(--body);font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;
-  min-width:27px;height:27px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;
-  border-radius:50%;background:rgba(30,16,22,.13);color:var(--ink);transition:background .25s,color .25s}
-.cart-btn.has-items .cart-count{background:linear-gradient(145deg,#cc9917,#b28514);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 9px rgba(178,133,20,.5)}
+
+
+
+
+
+
 @media(max-width:1120px){.nav-links{display:none}.nav-cta{display:none}}
 
 /* ---------- HERO ---------- */
@@ -341,11 +335,11 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 <nav>
   <a class="logo" href="#top"><img src="assets/img/logo.png" alt="Sushi Cago — سوشي كاجو"></a>
   <div class="nav-links">
-    <a href="index.html">الرئيسية</a><a href="menu.html">المنيو</a><a href="table.html">جهز سفرتك</a><a href="share.html">بوكسات المشاركة</a>
+    <a href="index.html">الرئيسية</a><a href="menu.html">المنيو</a><a href="share.html">بوكسات المشاركة</a>
     <a href="about.html">قصتنا</a>
     <a href="branches.html">الفروع</a>
   </div>
-  <span class="nav-actions"><button class="mnav-btn" id="mnavBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button><a class="cart-btn" href="table.html"><span class="cart-label">سفرتي</span> <span class="cart-count" id="cartCount">0</span></a><a class="nav-cta" href="menu.html">شوف المنيو</a></span>
+  <span class="nav-actions"><button class="mnav-btn" id="mnavBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button><a class="nav-cta" href="menu.html">شوف المنيو</a></span>
 </nav>
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="قائمة التنقل" aria-hidden="true" style="--mnav-bg:linear-gradient(160deg,#b28514,#72560d);--mnav-accent:#fff1c4">
   <div class="mnav-ghost" aria-hidden="true">SUSHI</div>
@@ -356,10 +350,9 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
   <div class="mnav-links" role="navigation" aria-label="روابط الموقع">
     <a href="index.html" class="on" aria-current="page" style="--i:0"><span class="n">01</span>الرئيسية</a>
     <a href="menu.html" style="--i:1"><span class="n">02</span>المنيو</a>
-    <a href="table.html" style="--i:2"><span class="n">03</span>جهز سفرتك</a>
-    <a href="share.html" style="--i:3"><span class="n">04</span>بوكسات المشاركة</a>
-    <a href="about.html" style="--i:4"><span class="n">05</span>قصتنا</a>
-    <a href="branches.html" style="--i:5"><span class="n">06</span>الفروع</a>
+    <a href="share.html" style="--i:2"><span class="n">03</span>بوكسات المشاركة</a>
+    <a href="about.html" style="--i:3"><span class="n">04</span>قصتنا</a>
+    <a href="branches.html" style="--i:4"><span class="n">05</span>الفروع</a>
   </div>
   <div class="mnav-foot">سوشي أمريكي بروح الداينر — افتح البوكس، وزّع على الكل، واستانس</div>
 </div>
@@ -432,8 +425,8 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 <section class="menu" id="menu">
   <div class="reveal">
     <div class="kicker">The Menu</div>
-    <h2>اختار طبقك</h2>
-    <p class="lead">لمس أي صنف عشان تشوفه.</p>
+    <h2>اكتشف الأطباق</h2>
+    <p class="lead">اتفرج على الأصناف واكتشف تفاصيل كل طبق.</p>
   </div>
   <div class="menu-grid">
     <ul class="menu-list" id="menuList"></ul>
@@ -469,13 +462,12 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     <div class="six-float six-f4"><img src="assets/img/ing-lemon.webp" alt=""></div>
     <div class="six-float six-f5"><img src="assets/img/ing-ginger.webp" alt=""></div>
   </div>
-  <p class="lead six-lead">ستة أطباق، تجربة واحدة ما تتنسيش. جاهز تدوق؟ الطلب والتوصيل عن طريق منصات التوصيل: كيتو، ديليفرو، نون، طلبات، وكريم.</p>
+  <p class="lead six-lead">ستة أطباق، تجربة واحدة ما تتنسيش. اتفرج على الأصناف هنا، والتوصيل متاح عن طريق منصات التوصيل: كيتو، ديليفرو، نون، طلبات، وكريم.</p>
   <a class="cta six-cta" href="branches.html#platforms">منصات التوصيل</a>
   </div>
   <footer>
     <span class="flogo"><img src="assets/img/logo.png" alt="Sushi Cago — سوشي كاجو"></span>
     <a href="menu.html">المنيو</a>
-    <a href="table.html">جهز سفرتك</a>
     <a href="share.html">بوكسات المشاركة</a>
     <a href="about.html">قصتنا</a>
   <a href="branches.html">الفروع والتوصيل</a>
@@ -915,22 +907,6 @@ document.getElementById('menuCap').textContent=MENU[0].cap;
 /* Pin spacers (story, then finale) shift later sections: refresh in
    document order so the finale pin starts at its real position. */
 if(hasGsap && window.ScrollTrigger && !reduced){ ScrollTrigger.sort(); ScrollTrigger.refresh(); }
-})();
-</script>
-<script>
-(function(){
-  function render(){
-    var n=0;
-    try{
-      var raw=JSON.parse(localStorage.getItem('sc-table')||'null');
-      if(raw&&raw.items) Object.keys(raw.items).forEach(function(id){n+=raw.items[id]||0;});
-    }catch(e){}
-    var el=document.getElementById('cartCount'); if(el){ el.textContent=n; el.closest('.cart-btn').classList.toggle('has-items',n>0); }
-  }
-  render();
-  window.addEventListener('storage',render);
-  window.addEventListener('focus',render);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 })();
 </script>
 

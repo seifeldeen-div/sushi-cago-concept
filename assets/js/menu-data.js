@@ -22,7 +22,7 @@ window.SC_ITEMS=[
  /* boxes */
  {id:'cago-box',cat:'boxes',ar:'سوشي كاجو بوكس',en:'SUSHI CAGO BOX',word:'CAGO',pieces:'12 قطعة',img:'assets/img/menu-cago-box.webp',fit:'cover',original:true,
   desc:'بوكس فيه تشكيلة سوشي من 12 قطعة، مصمم للمشاركة.',
-  contents:'تفاصيل القطع والمحتويات تضاف بعد الاعتماد.',allergy:'تضاف بعد مراجعة المطبخ. إذا عندك حساسية، اسأل الفرع قبل الاختيار.'},
+  contents:'تفاصيل القطع والمحتويات تضاف بعد الاعتماد.',allergy:'تضاف بعد مراجعة المطبخ. إذا عندك حساسية، اسأل الفرع.'},
  {id:'rainbow-box',cat:'boxes',ar:'رينبو بوكس',en:'RAINBOW BOX',word:'RAINBOW',pieces:'8 قطع',img:'assets/img/plate-rainbow.webp',fit:'contain',
   desc:'سالمون وتونة وأفوكادو في قطعة واحدة، بوكس ملون للمشاركة الخفيفة.',
   contents:'رول رينبو: سالمون وتونة وأفوكادو فوق رول كاليفورنيا، مع توبيكو وسمسم محمص.',
@@ -34,9 +34,9 @@ window.SC_ITEMS=[
  /* rolls */
  {id:'atlanta',cat:'rolls',ar:'أتلانتا دايناميت رول',en:'ATLANTA DYNAMITE ROLL',word:'ATLANTA',pieces:'6 قطع',img:'assets/img/plate-golden.webp',fit:'contain',original:true,
   desc:'رول مقرمش مع صوص للتغميس، 6 قطع.',
-  contents:'تفاصيل القطع والمحتويات تضاف بعد الاعتماد.',allergy:'تضاف بعد مراجعة المطبخ. إذا عندك حساسية، اسأل الفرع قبل الاختيار.'},
+  contents:'تفاصيل القطع والمحتويات تضاف بعد الاعتماد.',allergy:'تضاف بعد مراجعة المطبخ. إذا عندك حساسية، اسأل الفرع.'},
  {id:'salmon-roll',cat:'rolls',ar:'سالمون رول',en:'SALMON ROLL',word:'SALMON',pieces:'8 قطع',img:'assets/img/plate-salmon.webp',fit:'contain',
-  desc:'سالمون وأفوكادو، الطبق الأكثر طلبًا عندنا.',
+  desc:'سالمون وأفوكادو، من أطباقنا المميزة.',
   contents:'سالمون طازج وأفوكادو وخيار داخل نوري وأرز سوشي، مع سمسم وتوبيكو خفيف.',
   allergy:'يحتوي على سمك وسمسم.'},
  {id:'tuna-roll',cat:'rolls',ar:'كريمزون تونة',en:'CRIMSON TUNA',word:'CRIMSON',pieces:'8 قطع',img:'assets/img/plate-tuna.webp',fit:'contain',
@@ -54,7 +54,7 @@ window.SC_ITEMS=[
  /* noodles */
  {id:'noodles',cat:'noodles',ar:'نودلز',en:'NOODLES',word:'NOODLES',pieces:'طبق',img:'assets/img/menu-noodles.webp',fit:'cover',original:true,
   desc:'نودلز مقلية بالخضار. اسم الصنف النهائي يتأكد لاحقًا.',
-  contents:'تفاصيل القطع والمحتويات تضاف بعد الاعتماد.',allergy:'تضاف بعد مراجعة المطبخ. إذا عندك حساسية، اسأل الفرع قبل الاختيار.'},
+  contents:'تفاصيل القطع والمحتويات تضاف بعد الاعتماد.',allergy:'تضاف بعد مراجعة المطبخ. إذا عندك حساسية، اسأل الفرع.'},
  {id:'spicy-noodles',cat:'noodles',ar:'نودلز حارة',en:'SPICY NOODLES',word:'SPICY',pieces:'طبق',img:'assets/img/menu-noodles.webp',fit:'cover',pos:'72% 50%',
   desc:'نودلز بصوص حار وخضار مقرمشة وسمسم محمص.',
   contents:'نودلز مقلية بصوص حار مع خضار مقرمشة وبصل أخضر وسمسم محمص.',
@@ -62,7 +62,7 @@ window.SC_ITEMS=[
  /* poke */
  {id:'tuna-poke',cat:'poke',ar:'تونا وسلمون بوكي',en:'TUNA & SALMON POKE',word:'POKE',pieces:'بول',img:'assets/img/menu-poke.webp',fit:'cover',original:true,
   desc:'بول بوكي بالتونة والسلمون والخضار والفواكه.',
-  contents:'تفاصيل القطع والمحتويات تضاف بعد الاعتماد.',allergy:'تضاف بعد مراجعة المطبخ. إذا عندك حساسية، اسأل الفرع قبل الاختيار.'},
+  contents:'تفاصيل القطع والمحتويات تضاف بعد الاعتماد.',allergy:'تضاف بعد مراجعة المطبخ. إذا عندك حساسية، اسأل الفرع.'},
  {id:'salmon-poke',cat:'poke',ar:'سلمون بوكي',en:'SALMON POKE',word:'SALMON',pieces:'بول',img:'assets/img/menu-poke-salmon-demo.webp',fit:'cover',
   desc:'سلمون وأفوكادو ومانجو وإيدامامي على أرز سوشي.',
   contents:'سلمون مكعبات وأفوكادو ومانجو وإيدامامي وخيار على أرز سوشي، مع صوص بونزو.',

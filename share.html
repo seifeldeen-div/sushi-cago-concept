@@ -39,21 +39,15 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
 .nav-links a:hover,.nav-links a.on{opacity:1}
 .nav-links a.on{box-shadow:inset 0 -2px 0 var(--accent)}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(30,16,22,.14);
-  border-radius:999px;padding:6px 7px;padding-inline-start:15px;font-size:15px;font-weight:700;line-height:1;
-  background:var(--cream);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.30);
-  transition:transform .22s,box-shadow .22s,background .22s,border-color .22s}
-.cart-btn:hover{transform:translateY(-1px);background:#f8f1e3;box-shadow:0 9px 24px rgba(0,0,0,.36)}
-.cart-btn:active{transform:scale(.97)}
-.cart-btn.has-items{border-color:#c29116;box-shadow:0 6px 20px rgba(194,145,22,.45)}
-.cart-count{direction:ltr;font-family:var(--body);font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;
-  min-width:27px;height:27px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;
-  border-radius:50%;background:rgba(30,16,22,.13);color:var(--ink);transition:background .25s,color .25s}
-.cart-btn.has-items .cart-count{background:linear-gradient(145deg,#cc9917,#b28514);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 9px rgba(178,133,20,.5)}
-.cart-count.pop{animation:pop .38s cubic-bezier(.2,1.6,.4,1)}
+
+
+
+
+
+
+
 @keyframes pop{40%{transform:scale(1.35)}}
-@media(max-width:1120px){.nav-links{display:none}.cart-btn{padding:5px 6px;padding-inline-start:13px;font-size:14.5px}}
+@media(max-width:1120px){.nav-links{display:none}}
 
 /* ---------- SHARED ---------- */
 .kicker{font-family:var(--display);direction:ltr;text-align:right;letter-spacing:.24em;font-size:13px;text-transform:uppercase;
@@ -68,9 +62,9 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
 .btn-cream:hover{background:#fff}
 .btn-ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(248,241,227,.5)}
 .btn-ghost:hover{border-color:var(--cream);background:rgba(248,241,227,.08)}
-.btn-add{background:linear-gradient(140deg,var(--accent),#a57b12);color:#fff;box-shadow:0 16px 34px rgba(194,145,22,.38)}
-.btn-add:hover{background:linear-gradient(140deg,#d29d17,#b28514)}
-.btn-add.done{background:linear-gradient(140deg,#15825e,#0b4532);box-shadow:0 16px 34px rgba(15,90,65,.42)}
+
+
+
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.85,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
@@ -234,33 +228,29 @@ footer .flogo{font-family:var(--display);direction:ltr;font-size:19px;letter-spa
 footer a{opacity:.94}footer a:hover{opacity:1}
 
 /* ---------- DRAWER / TOAST ---------- */
-.scrim{position:fixed;inset:0;z-index:90;background:rgba(28,21,3,.62);opacity:0;pointer-events:none;transition:opacity .35s}
-.scrim.show{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:95;width:min(420px,94vw);background:var(--paper);color:var(--ink);
-  transform:translateX(-105%);transition:transform .45s cubic-bezier(.65,0,.25,1);display:flex;flex-direction:column;
-  box-shadow:24px 0 60px rgba(0,0,0,.4)}
-.drawer.show{transform:none}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 16px;border-bottom:1px solid rgba(30,16,22,.12)}
-.drawer-head h2{font-size:24px}
-.drawer-head .en{font-family:var(--display);direction:ltr;font-size:11px;letter-spacing:.22em;color:#8a670f}
-.close-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(30,16,22,.22);background:transparent;font-size:17px}
-.drawer-items{flex:1;overflow-y:auto;padding:10px 22px}
-.drawer-empty{padding:44px 0;text-align:center;font-weight:400;line-height:2;opacity:.88}
-.drawer-row{display:grid;grid-template-columns:56px 1fr auto;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(30,16,22,.1)}
-.drawer-row img{width:56px;height:56px;object-fit:cover;border-radius:14px;background:#25141c}
-.drawer-row h4{font-size:15px;line-height:1.4}
-.drawer-row .meta{font-size:12px;opacity:.8;margin-top:2px}
-.stepper{display:flex;align-items:center;gap:2px;border:1px solid rgba(30,16,22,.24);border-radius:999px;padding:2px;background:#f8f1e3}
-.stepper button{width:32px;height:32px;border:0;border-radius:50%;background:transparent;font-size:17px;line-height:1;color:var(--ink);transition:background .2s}
-.stepper button:hover{background:rgba(30,16,22,.08)}
-.stepper output{min-width:26px;text-align:center;font-family:var(--display);font-size:15px;direction:ltr}
-.drawer-foot{padding:18px 22px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(30,16,22,.12)}
-.drawer-foot p{font-size:12px;opacity:.82;line-height:1.8;margin-bottom:14px}
-.drawer-cta{display:block;text-align:center;background:var(--ink);color:var(--cream);border-radius:999px;padding:14px;font-weight:700}
-.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;z-index:99;transform:translate(-50%,80px);
-  background:var(--cream);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px;
-  box-shadow:0 18px 42px rgba(0,0,0,.4);opacity:0;transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .35s;pointer-events:none;white-space:nowrap;max-width:94vw}
-.toast.show{transform:translate(-50%,0);opacity:1}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -325,7 +315,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 .flogo{display:inline-flex}
 .flogo img{height:76px;width:auto;display:block}
 @media(max-width:640px){.logo img{height:46px}.flogo img{height:64px}}
-.drawer-cta-alt{margin-top:10px;background:transparent;color:var(--ink);border:1.5px solid rgba(30,16,22,.28)}
+
 </style>
 </head>
 <body>
@@ -335,13 +325,11 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
   <div class="nav-links">
     <a href="index.html">الرئيسية</a>
     <a href="menu.html">المنيو</a>
-    <a href="table.html">جهز سفرتك</a>
     <a href="share.html" class="on" aria-current="page">بوكسات المشاركة</a>
     <a href="about.html">قصتنا</a>
     <a href="branches.html">الفروع</a>
   </div>
   <div class="nav-actions"><button class="mnav-btn" id="mnavBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
-    <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog"><span class="cart-label">سفرتي</span> <span class="cart-count" id="cartCount">0</span></button>
   </div>
 </nav>
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="قائمة التنقل" aria-hidden="true" style="--mnav-bg:linear-gradient(160deg,#5a223d,#2e111f);--mnav-accent:#f0dde3">
@@ -353,10 +341,9 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
   <div class="mnav-links" role="navigation" aria-label="روابط الموقع">
     <a href="index.html" style="--i:0"><span class="n">01</span>الرئيسية</a>
     <a href="menu.html" style="--i:1"><span class="n">02</span>المنيو</a>
-    <a href="table.html" style="--i:2"><span class="n">03</span>جهز سفرتك</a>
-    <a href="share.html" class="on" aria-current="page" style="--i:3"><span class="n">04</span>بوكسات المشاركة</a>
-    <a href="about.html" style="--i:4"><span class="n">05</span>قصتنا</a>
-    <a href="branches.html" style="--i:5"><span class="n">06</span>الفروع</a>
+    <a href="share.html" class="on" aria-current="page" style="--i:2"><span class="n">03</span>بوكسات المشاركة</a>
+    <a href="about.html" style="--i:3"><span class="n">04</span>قصتنا</a>
+    <a href="branches.html" style="--i:4"><span class="n">05</span>الفروع</a>
   </div>
   <div class="mnav-foot">سوشي أمريكي بروح الداينر — افتح البوكس، وزّع على الكل، واستانس</div>
 </div>
@@ -367,15 +354,15 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     <div class="hero-copy">
       <div class="kicker">Share It</div>
       <h1>بوكسات<br>المشاركة</h1>
-      <p class="lead">بوكسات مشاركة للبيت: افتح البوكس، وزّع على الكل، واستانس. عاين تشكيلتك، والطلب والتوصيل من منصات التوصيل.</p>
+      <p class="lead">بوكسات مشاركة للبيت: افتح البوكس، وزّع على الكل، واستانس. اتفرج على التشكيلات الجاهزة، والتوصيل متاح عن طريق منصات التوصيل.</p>
       <div class="hero-cta">
         <a class="btn btn-cream" href="#occasions">شوف المناسبات</a>
-        <a class="btn btn-ghost" href="table.html">جهز سفرتك</a>
+        <a class="btn btn-ghost" href="menu.html">شوف المنيو</a>
       </div>
       <div class="hero-stats" aria-label="أرقام بوكسات المشاركة">
         <div class="stat"><b>3</b><span>مناسبات جاهزة</span></div>
         <div class="stat"><b>12</b><span>قطعة في بوكس السهرة</span></div>
-        <div class="stat"><b>8</b><span>أشخاص على سفرة وحدة</span></div>
+        <div class="stat"><b>8</b><span>أشخاص للمشاركة</span></div>
       </div>
     </div>
     <div class="hero-media">
@@ -402,7 +389,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
           <span class="fact">للمشاركة على سفرة وحدة</span>
         </div>
         <div class="evening-cta">
-          <button class="btn btn-add" type="button" data-add-combo="evening">عاين البوكس في سفرتي</button>
+          <a class="btn btn-cream" href="branches.html#platforms">منصات التوصيل</a>
           <a class="btn btn-ghost" href="item.html?id=cago-box">شوف تفاصيل البوكس</a>
         </div>
       </div>
@@ -411,22 +398,22 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     <div class="section-head reveal" id="occasions" style="scroll-margin-top:calc(var(--nav-h) + 18px)">
       <span class="ghost" aria-hidden="true">03</span>
       <div>
-        <div class="kicker">Pick Your Occasion</div>
-        <h2>اختار مناسبتك</h2>
-        <p>ثلاث تشكيلات مقترحة من أصناف المنيو، عاينها في سفرتك وعدّلها على مزاجك — والطلب والتوصيل من منصات التوصيل.</p>
+        <div class="kicker">Sharing Occasions</div>
+        <h2>مناسبات للمشاركة</h2>
+        <p>ثلاث تشكيلات جاهزة من أصناف المنيو للفرجة واكتشاف المناسب لكل مناسبة — والتوصيل متاح عن طريق منصات التوصيل.</p>
       </div>
       <span class="line" aria-hidden="true"></span>
     </div>
 
     <div id="occList"></div>
 
-    <section class="closing reveal" aria-label="جهز سفرتك">
+    <section class="closing reveal" aria-label="بوكسات المشاركة">
       <span class="closing-word" aria-hidden="true">TOGETHER</span>
       <div class="kicker">One Table</div>
       <h2>السفرة أحلى<br>وهي متشاركة</h2>
-      <p>عاين تشكيلة مناسبتك وراجع القطع على كل فرد، وبعدين اطلب من منصة التوصيل اللي تناسبك.</p>
+      <p>اتفرج على تشكيلات المناسبات واكتشف الأصناف، والتوصيل متاح عن طريق منصات التوصيل.</p>
       <div class="closing-cta">
-        <a class="btn btn-cream" href="table.html">جهز سفرتك</a>
+        <a class="btn btn-cream" href="menu.html">شوف المنيو</a>
         <a class="btn btn-ghost" href="branches.html#platforms">منصات التوصيل</a>
       </div>
     </section>
@@ -438,30 +425,12 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
   <span class="flogo"><img src="assets/img/logo.png" alt="Sushi Cago — سوشي كاجو"></span>
   <a href="index.html">الرئيسية</a>
   <a href="menu.html">المنيو</a>
-  <a href="table.html">جهز سفرتك</a>
   <a href="share.html">بوكسات المشاركة</a>
   <a href="about.html">قصتنا</a>
   <a href="branches.html">الفروع والتوصيل</a>
   <span>العنوان: يُضاف لاحقًا</span>
   <span>مواعيد العمل: تُضاف لاحقًا</span>
 </footer>
-
-<div class="scrim" id="scrim"></div>
-
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="سفرتي" hidden>
-  <div class="drawer-head">
-    <div><div class="en">MY TABLE</div><h2>سفرتي</h2></div>
-    <button class="close-btn" id="drawerClose" type="button" aria-label="إغلاق السفرة">✕</button>
-  </div>
-  <div class="drawer-items" id="drawerItems"></div>
-  <div class="drawer-foot">
-    <p id="drawerMeta">لسه مفيش أصناف في سفرتك.</p>
-    <a class="drawer-cta" href="table.html">عاين تشكيلتك</a>
-    <a class="drawer-cta drawer-cta-alt" href="branches.html#platforms">منصات التوصيل</a>
-  </div>
-</aside>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/menu-data.js"></script>
 <script>
@@ -492,11 +461,8 @@ var OCCASIONS=[
    people:2,peopleLabel:'تكفي شخصين',
    items:[['tuna-poke',1],['avocado-roll',1],['miso',1],['seaweed-salad',1]]}
 ];
-var COMBOS={evening:{title:'بوكس السهرة',people:3,items:[['cago-box',1]]}};
-OCCASIONS.forEach(function(o){COMBOS[o.id]={title:'تشكيلة '+o.title,people:o.people,items:o.items};});
 
 function pieceNum(it){ var m=/(\d+)/.exec(it.pieces||''); return m?parseInt(m[1],10):0; }
-function fmt(n){ return n.toLocaleString('en-US'); }
 function comboPieces(items){ return items.reduce(function(s,p){return s+pieceNum(byId[p[0]])*p[1];},0); }
 
 /* ---------- BUILD: OCCASION PANELS ---------- */
@@ -532,129 +498,14 @@ OCCASIONS.forEach(function(o){
         '</div>'+
       '</div>'+
       '<div class="occ-cta">'+
-        '<button class="btn btn-add" type="button" data-add-combo="'+o.id+'">عاين التشكيلة في سفرتي</button>'+
-        '<a class="btn btn-ghost" href="table.html">عدّل المعاينة في جهز سفرتك</a>'+
+        '<a class="btn btn-cream" href="menu.html">شوف الأصناف في المنيو</a>'+
+        '<a class="btn btn-ghost" href="branches.html#platforms">منصات التوصيل</a>'+
       '</div>'+
-      '<p class="occ-note" style="margin-top:14px">المعاينة بتظبط عدد الأشخاص على '+o.people+'، وتقدر تغيّره في أي وقت من صفحة سفرتك.</p>'+
     '</div>';
   occList.appendChild(sec);
 });
 
-/* ---------- CART: نفس sc-table بتاع باقي الصفحات ---------- */
-var KEY='sc-table';
-function clampPeople(n){ n=parseInt(n,10); if(!(n>=1)) n=2; return Math.min(8,n); }
-function loadCart(){
-  try{
-    var raw=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(raw && typeof raw==='object'){
-      var items=(raw.items && typeof raw.items==='object')?raw.items:{};
-      Object.keys(items).forEach(function(id){
-        items[id]=Math.max(0,Math.min(20,parseInt(items[id],10)||0));
-        if(!byId[id]||!items[id]) delete items[id];
-      });
-      return {items:items,people:clampPeople(raw.people)};
-    }
-  }catch(e){}
-  return {items:{},people:2};
-}
-var cart=loadCart();
-function saveCart(){ try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(e){} }
-function cartCount(){ return Object.keys(cart.items).reduce(function(s,id){return s+cart.items[id];},0); }
-function cartPieces(){ return Object.keys(cart.items).reduce(function(s,id){return s+pieceNum(byId[id])*cart.items[id];},0); }
-function peopleLabel(n){
-  if(n===1) return 'لشخص واحد';
-  if(n===2) return 'لشخصين';
-  return 'لـ'+n+' أشخاص';
-}
-
-var toastEl=document.getElementById('toast'),toastTimer=null;
-function toast(msg){
-  toastEl.textContent=msg; toastEl.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2600);
-}
-
-function renderAll(pop){
-  var n=cartCount(),pieces=cartPieces();
-  var cc=document.getElementById('cartCount');
-  cc.textContent=n; cc.closest('.cart-btn').classList.toggle('has-items',n>0);
-  if(pop && !reduced){ cc.classList.remove('pop'); void cc.offsetWidth; cc.classList.add('pop'); }
-  var box=document.getElementById('drawerItems');
-  var ids=ITEMS.filter(function(it){return cart.items[it.id];}).map(function(it){return it.id;});
-  if(!ids.length){
-    box.innerHTML='<p class="drawer-empty">السفرة فاضية لسه.<br>عاين تشكيلة مناسبة من الصفحة دي وابدأ.</p>';
-  }else{
-    box.innerHTML=ids.map(function(id){
-      var it=byId[id],q=cart.items[id];
-      return '<div class="drawer-row">'+
-        '<img src="'+it.img+'" alt="">'+
-        '<div><h4>'+it.ar+'</h4><div class="meta">'+it.pieces+' · ×'+q+'</div></div>'+
-        '<span class="stepper">'+
-          '<button type="button" data-cart-dec="'+id+'" aria-label="تقليل '+it.ar+'">−</button>'+
-          '<output>'+q+'</output>'+
-          '<button type="button" data-cart-inc="'+id+'" aria-label="زيادة '+it.ar+'">+</button>'+
-        '</span></div>';
-    }).join('');
-  }
-  document.getElementById('drawerMeta').textContent=n?
-    (n+' صنف في سفرتك'+(pieces?' · حوالي '+pieces+' قطعة':'')+' '+peopleLabel(cart.people)+'.') :
-    'لسه مفيش أصناف في سفرتك.';
-}
-
-/* ---------- ADD COMBO ---------- */
-document.addEventListener('click',function(e){
-  var step=e.target.closest('[data-cart-inc],[data-cart-dec]');
-  if(step){
-    var sid=step.getAttribute('data-cart-inc')||step.getAttribute('data-cart-dec');
-    var d=step.hasAttribute('data-cart-inc')?1:-1;
-    var q=Math.max(0,Math.min(20,(cart.items[sid]||0)+d));
-    if(q===0) delete cart.items[sid]; else cart.items[sid]=q;
-    saveCart(); renderAll(true);
-    return;
-  }
-  var btn=e.target.closest('[data-add-combo]');
-  if(!btn) return;
-  var combo=COMBOS[btn.getAttribute('data-add-combo')];
-  if(!combo) return;
-  combo.items.forEach(function(p){
-    cart.items[p[0]]=Math.min(20,(cart.items[p[0]]||0)+p[1]);
-  });
-  cart.people=clampPeople(combo.people);
-  saveCart(); renderAll(true);
-  toast('بقت '+combo.title+' في معاينتك ✓');
-  if(!btn.dataset.orig) btn.dataset.orig=btn.textContent;
-  btn.textContent='بقت في معاينتك ✓';
-  btn.classList.add('done');
-  clearTimeout(btn._t);
-  btn._t=setTimeout(function(){
-    btn.textContent=btn.dataset.orig;
-    btn.classList.remove('done');
-  },2600);
-});
-
-/* ---------- DRAWER ---------- */
-var drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),lastFocus=null;
-function openDrawer(){
-  lastFocus=document.activeElement;
-  drawer.hidden=false; scrim.classList.add('show');
-  requestAnimationFrame(function(){drawer.classList.add('show');});
-  document.body.style.overflow='hidden';
-  document.getElementById('drawerClose').focus();
-}
-function closeDrawer(){
-  drawer.classList.remove('show'); scrim.classList.remove('show');
-  document.body.style.overflow='';
-  setTimeout(function(){drawer.hidden=true;},reduced?0:460);
-  if(lastFocus) lastFocus.focus();
-}
-document.getElementById('cartBtn').addEventListener('click',openDrawer);
-document.getElementById('drawerClose').addEventListener('click',closeDrawer);
-scrim.addEventListener('click',closeDrawer);
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape' && !drawer.hidden) closeDrawer();
-});
-
-/* ---------- REVEAL / PARALLAX / SYNC ---------- */
+/* ---------- REVEAL / PARALLAX ---------- */
 var rev=new IntersectionObserver(function(entries){
   entries.forEach(function(en){
     if(en.isIntersecting){ en.target.classList.add('in'); rev.unobserve(en.target); }
@@ -673,11 +524,6 @@ if(!reduced){
   },{passive:true});
 }
 
-window.addEventListener('storage',function(e){
-  if(e.key===KEY){ cart=loadCart(); renderAll(false); }
-});
-
-renderAll(false);
 })();
 </script>
 
