@@ -1,0 +1,16 @@
+# Original AI-generated source sheets (16 MB) — not needed to run or deploy the site.
+# The optimized images actually used by the pages live in assets/img/.
+assets/raw/
+
+# Vercel local link metadata
+.vercel/
+
+# Local / OS / editor noise
+.DS_Store
+*.log
+node_modules/
+
+# Never commit secrets
+.env
+.env.*
+!.env.example
