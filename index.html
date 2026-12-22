@@ -84,8 +84,6 @@ nav.solid{background:rgba(30,16,22,.9);padding-top:11px;padding-bottom:11px;
 .dish-name{font-size:clamp(25px,3.4vw,38px);font-weight:700;line-height:1.2;margin-top:5px}
 .dish-desc{font-size:14px;font-weight:300;opacity:.88;margin:5px auto 0;line-height:1.75;max-width:430px}
 .dish-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:15px}
-.price{font-family:var(--display);direction:ltr;font-size:23px;letter-spacing:.03em}
-.price small{font-family:var(--body);font-size:11.5px;font-weight:400;opacity:.75}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);border:none;
   border-radius:999px;padding:12px 28px;font-size:14.5px;font-weight:700;transition:transform .25s,box-shadow .25s;
   box-shadow:0 10px 26px rgba(0,0,0,.26)}
@@ -196,8 +194,6 @@ h2{font-size:clamp(30px,5.4vw,58px);font-weight:700;line-height:1.25}
 .menu-item .no{font-family:var(--display);direction:ltr;font-size:13px;color:#c29116;letter-spacing:.1em}
 .menu-item .nm{font-size:clamp(19px,2.6vw,28px);font-weight:600;transition:transform .3s}
 .menu-item .en{font-family:var(--display);direction:ltr;font-size:12px;letter-spacing:.16em;opacity:.45}
-.menu-item .pr{margin-inline-start:auto;font-family:var(--display);direction:ltr;font-size:19px;white-space:nowrap}
-.menu-item .pr small{font-family:var(--body);font-size:11px;opacity:.7}
 .menu-item:hover .nm,.menu-item.on .nm{transform:translateX(-8px);color:#fff1c4}
 .menu-item.on{border-bottom-color:#c29116}
 .menu-visual{position:sticky;top:110px;text-align:center}
@@ -349,7 +345,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     <a href="about.html">قصتنا</a>
     <a href="branches.html">الفروع</a>
   </div>
-  <span class="nav-actions"><button class="mnav-btn" id="mnavBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button><a class="cart-btn" href="table.html"><span class="cart-label">سفرتي</span> <span class="cart-count" id="cartCount">0</span></a><a class="nav-cta" href="menu.html">اطلب دلوقتي</a></span>
+  <span class="nav-actions"><button class="mnav-btn" id="mnavBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button><a class="cart-btn" href="table.html"><span class="cart-label">سفرتي</span> <span class="cart-count" id="cartCount">0</span></a><a class="nav-cta" href="menu.html">شوف المنيو</a></span>
 </nav>
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="قائمة التنقل" aria-hidden="true" style="--mnav-bg:linear-gradient(160deg,#b28514,#72560d);--mnav-accent:#fff1c4">
   <div class="mnav-ghost" aria-hidden="true">SUSHI</div>
@@ -385,8 +381,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     <h1 class="dish-name" id="dishName"></h1>
     <p class="dish-desc" id="dishDesc"></p>
     <div class="dish-row">
-      <span class="price" id="dishPrice"></span>
-      <a class="cta" href="menu.html">اطلب الطبق ده</a>
+      <a class="cta" href="menu.html">شوفه في المنيو</a>
     </div>
     <div class="dots" id="dots"></div>
   </div>
@@ -452,7 +447,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 </section>
 
 <!-- FINAL: SIX DISHES -->
-<section class="final" id="order">
+<section class="final" id="finale">
   <div class="six-scroll" id="sixScroll">
   <div class="six-bg" aria-hidden="true"></div>
   <div class="six-stage" id="sixStage">
@@ -474,8 +469,8 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     <div class="six-float six-f4"><img src="assets/img/ing-lemon.webp" alt=""></div>
     <div class="six-float six-f5"><img src="assets/img/ing-ginger.webp" alt=""></div>
   </div>
-  <p class="lead six-lead">ستة أطباق، تجربة واحدة ما تتنسيش. جاهز تدوق؟ اطلب من واتساب وهنجهز طبقك طازج على طول.</p>
-  <a class="cta six-cta" href="#" id="waBtn">اطلب على واتساب</a>
+  <p class="lead six-lead">ستة أطباق، تجربة واحدة ما تتنسيش. جاهز تدوق؟ الطلب والتوصيل عن طريق منصات التوصيل: كيتو، ديليفرو، نون، طلبات، وكريم.</p>
+  <a class="cta six-cta" href="branches.html#platforms">منصات التوصيل</a>
   </div>
   <footer>
     <span class="flogo"><img src="assets/img/logo.png" alt="Sushi Cago — سوشي كاجو"></span>
@@ -522,19 +517,19 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 /* ---------- HERO: scroll-driven conveyor ---------- */
 var DISHES=[
  {word:'SALMON', img:'assets/img/plate-salmon.webp', bg:'#a57b12', bg2:'#654b0b', accent:'#fff1c4',
-  name:'سالمون رول', desc:'سالمون طازج وأفوكادو كريمي في كل قطعة — الطبق اللي بيبدأ بيه الكل.', price:320,
+  name:'سالمون رول', desc:'سالمون طازج وأفوكادو كريمي في كل قطعة — الطبق اللي بيبدأ بيه الكل.',
   ings:['assets/img/ing-salmon.webp','assets/img/ing-avocado.webp','assets/img/ing-lemon.webp']},
  {word:'CRIMSON', img:'assets/img/plate-tuna.webp', bg:'#5a223d', bg2:'#2e111f', accent:'#f0dde3',
-  name:'كريمزون تونة', desc:'تونة حمرا غنية بطعم عميق، للي بيحبوا السوشي على أصوله.', price:360,
+  name:'كريمزون تونة', desc:'تونة حمرا غنية بطعم عميق، للي بيحبوا السوشي على أصوله.',
   ings:['assets/img/ing-tuna.webp','assets/img/ing-ginger.webp','assets/img/ing-wasabi.webp']},
  {word:'EMERALD', img:'assets/img/plate-avocado.webp', bg:'#0f5a41', bg2:'#072e21', accent:'#e6f1d0',
-  name:'إيميرالد أفوكادو', desc:'طبقات أفوكادو ناعمة وخضار مقرمشة — خفيف ومنعش.', price:240,
+  name:'إيميرالد أفوكادو', desc:'طبقات أفوكادو ناعمة وخضار مقرمشة — خفيف ومنعش.',
   ings:['assets/img/ing-avocado.webp','assets/img/ing-lemon.webp','assets/img/ing-nori.webp']},
  {word:'GOLDEN', img:'assets/img/plate-golden.webp', bg:'#6d7e28', bg2:'#3c4616', accent:'#f7e7b8',
-  name:'جولدن تمبورا', desc:'جمبري تمبورا مقرمش وفتات دهبي — القرمشة اللي بتسمعها قبل ما تدوقها.', price:340,
+  name:'جولدن تمبورا', desc:'جمبري تمبورا مقرمش وفتات دهبي — القرمشة اللي بتسمعها قبل ما تدوقها.',
   ings:['assets/img/ing-tobiko.webp','assets/img/ing-lemon.webp','assets/img/ing-ginger.webp']},
  {word:'MIDNIGHT', img:'assets/img/plate-midnight.webp', bg:'#28151e', bg2:'#1e1016', accent:'#f8f1e3',
-  name:'ميدنايت رول', desc:'نوري أسود وسمسم وتوبيكو غامق — طبق غامض وفخم لعشاق التجربة المختلفة.', price:380,
+  name:'ميدنايت رول', desc:'نوري أسود وسمسم وتوبيكو غامق — طبق غامض وفخم لعشاق التجربة المختلفة.',
   ings:['assets/img/ing-nori.webp','assets/img/ing-tobiko.webp','assets/img/ing-chopsticks.webp']}
 ];
 var N=DISHES.length, MAXP=N-1;
@@ -572,7 +567,6 @@ function updateInfo(i){
   document.getElementById('dishCount').textContent='0'+(i+1)+' / 05';
   document.getElementById('dishName').textContent=d.name;
   document.getElementById('dishDesc').textContent=d.desc;
-  document.getElementById('dishPrice').innerHTML=d.price+' <small>جنيه</small>';
   dotEls.forEach(function(el,j){ el.classList.toggle('on',j===i); });
 }
 function render(p){
@@ -885,21 +879,21 @@ if(hasGsap && window.ScrollTrigger && !reduced){
 
 /* ---------- MENU ---------- */
 var MENU=[
- {nm:'سالمون رول',en:'SALMON ROLL',pr:320,img:'assets/img/plate-salmon.webp',halo:'#b28514',cap:'سالمون وأفوكادو — 8 قطع. الطبق الأكثر طلبًا عندنا.'},
- {nm:'كريمزون تونة',en:'CRIMSON TUNA',pr:360,img:'assets/img/plate-tuna.webp',halo:'#5a223d',cap:'تونة حمرا بطعم غني — 8 قطع لعشاق السوشي الأصلي.'},
- {nm:'إيميرالد أفوكادو',en:'EMERALD',pr:240,img:'assets/img/plate-avocado.webp',halo:'#0f5a41',cap:'أفوكادو وخضار مقرمشة — 8 قطع خفيفة ومنعشة.'},
- {nm:'جولدن تمبورا',en:'GOLDEN TEMPURA',pr:340,img:'assets/img/plate-golden.webp',halo:'#5f6e1f',cap:'جمبري تمبورا مقرمش وفتات دهبي — 8 قطع.'},
- {nm:'ميدنايت رول',en:'MIDNIGHT',pr:380,img:'assets/img/plate-midnight.webp',halo:'#5c233d',cap:'نوري أسود وسمسم وتوبيكو — 8 قطع بشكل يخطف العين.'},
- {nm:'رينبو رول',en:'RAINBOW',pr:390,img:'assets/img/plate-rainbow.webp',halo:'#9e7712',cap:'سالمون وتونة وأفوكادو في قطعة واحدة — 8 قطع ملونة.'},
- {nm:'نيجيري مشكل',en:'NIGIRI SET',pr:300,img:'assets/img/plate-nigiri.webp',halo:'#967111',cap:'6 قطع نيجيري سالمون وتونة على أرز متبل.'},
- {nm:'ساشيمي',en:'SASHIMI',pr:420,img:'assets/img/plate-sashimi.webp',halo:'#5e243f',cap:'شرائح سالمون وتونة صافية مع ليمون — أنقى طعم للسمك.'}
+ {nm:'سالمون رول',en:'SALMON ROLL',img:'assets/img/plate-salmon.webp',halo:'#b28514',cap:'سالمون وأفوكادو — 8 قطع. من أطباقنا المميزة.'},
+ {nm:'كريمزون تونة',en:'CRIMSON TUNA',img:'assets/img/plate-tuna.webp',halo:'#5a223d',cap:'تونة حمرا بطعم غني — 8 قطع لعشاق السوشي الأصلي.'},
+ {nm:'إيميرالد أفوكادو',en:'EMERALD',img:'assets/img/plate-avocado.webp',halo:'#0f5a41',cap:'أفوكادو وخضار مقرمشة — 8 قطع خفيفة ومنعشة.'},
+ {nm:'جولدن تمبورا',en:'GOLDEN TEMPURA',img:'assets/img/plate-golden.webp',halo:'#5f6e1f',cap:'جمبري تمبورا مقرمش وفتات دهبي — 8 قطع.'},
+ {nm:'ميدنايت رول',en:'MIDNIGHT',img:'assets/img/plate-midnight.webp',halo:'#5c233d',cap:'نوري أسود وسمسم وتوبيكو — 8 قطع بشكل يخطف العين.'},
+ {nm:'رينبو رول',en:'RAINBOW',img:'assets/img/plate-rainbow.webp',halo:'#9e7712',cap:'سالمون وتونة وأفوكادو في قطعة واحدة — 8 قطع ملونة.'},
+ {nm:'نيجيري مشكل',en:'NIGIRI SET',img:'assets/img/plate-nigiri.webp',halo:'#967111',cap:'6 قطع نيجيري سالمون وتونة على أرز متبل.'},
+ {nm:'ساشيمي',en:'SASHIMI',img:'assets/img/plate-sashimi.webp',halo:'#5e243f',cap:'شرائح سالمون وتونة صافية مع ليمون — أنقى طعم للسمك.'}
 ];
 var list=document.getElementById('menuList');
 MENU.forEach(function(m,i){
   var li=document.createElement('li');
   var b=document.createElement('button'); b.className='menu-item'+(i===0?' on':'');
   b.innerHTML='<span class="no">0'+(i+1)+'</span><span class="nm">'+m.nm+'</span><span class="en">'+m.en+'</span>'+
-              '<span class="pr">'+m.pr+' <small>جنيه</small></span>';
+'';
   function pick(){
     document.querySelectorAll('.menu-item').forEach(function(x){x.classList.remove('on');});
     b.classList.add('on');
@@ -918,7 +912,6 @@ MENU.forEach(function(m,i){
   li.appendChild(b); list.appendChild(li);
 });
 document.getElementById('menuCap').textContent=MENU[0].cap;
-document.getElementById('waBtn').addEventListener('click',function(e){ e.preventDefault(); });
 /* Pin spacers (story, then finale) shift later sections: refresh in
    document order so the finale pin starts at its real position. */
 if(hasGsap && window.ScrollTrigger && !reduced){ ScrollTrigger.sort(); ScrollTrigger.refresh(); }

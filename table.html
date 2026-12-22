@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>جهز سفرتك | Sushi Cago — سوشي كاجو</title>
-<meta name="description" content="جهز سفرتك في Sushi Cago — حدد عدد الأشخاص، اختار أصنافك، وراجع فاتورتك قبل الإرسال.">
+<meta name="description" content="جهز سفرتك في Sushi Cago — حدد عدد الأشخاص وعاين تشكيلتك وقطع كل فرد. الطلب والتوصيل من منصات التوصيل.">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="preload" as="image" href="assets/img/menu-poke.webp">
@@ -128,7 +128,6 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
 .row-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
 .pieces{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.45;
   background:rgba(138,103,15,.12);color:#694f0c;border:1px solid rgba(138,103,15,.28)}
-.row-price{font-family:var(--display);direction:ltr;font-size:19px;line-height:1}
 .row-sub{font-size:12.5px;font-weight:700;color:var(--emerald);opacity:0;transition:opacity .3s}
 .row.selected .row-sub{opacity:1}
 .stepper{display:flex;align-items:center;gap:2px;border:1px solid rgba(30,16,22,.24);border-radius:999px;padding:3px;background:#f8f1e3}
@@ -144,54 +143,47 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
 }
 
 /* ---------- RECEIPT ---------- */
-.receipt-wrap{position:sticky;top:calc(var(--nav-h) + 22px);scroll-margin-top:calc(var(--nav-h) + 16px)}
-.receipt{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,30px);
+.preview-wrap{position:sticky;top:calc(var(--nav-h) + 22px);scroll-margin-top:calc(var(--nav-h) + 16px)}
+.preview{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,30px);
   box-shadow:0 26px 58px rgba(0,0,0,.42);position:relative;overflow:hidden}
-.receipt::before{content:'';position:absolute;inset:0 0 auto 0;height:6px;
+.preview::before{content:'';position:absolute;inset:0 0 auto 0;height:6px;
   background:linear-gradient(90deg,var(--crimson),var(--accent),var(--golden),var(--emerald))}
-.receipt-head{text-align:center;padding-bottom:18px;border-bottom:1px dashed rgba(30,16,22,.28)}
-.receipt-head .en{font-family:var(--display);direction:ltr;letter-spacing:.3em;font-size:11px;color:#8a670f}
-.receipt-head h2{font-size:27px;font-weight:700;line-height:1.3;margin-top:5px}
-.receipt-head p{font-size:13px;opacity:.86;margin-top:4px}
-.receipt-lines{padding:8px 0 4px}
-.receipt-empty{padding:30px 6px 22px;text-align:center}
-.receipt-empty .plate{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+.preview-head{text-align:center;padding-bottom:18px;border-bottom:1px dashed rgba(30,16,22,.28)}
+.preview-head .en{font-family:var(--display);direction:ltr;letter-spacing:.3em;font-size:11px;color:#8a670f}
+.preview-head h2{font-size:27px;font-weight:700;line-height:1.3;margin-top:5px}
+.preview-head p{font-size:13px;opacity:.86;margin-top:4px}
+.preview-lines{padding:8px 0 4px}
+.preview-empty{padding:30px 6px 22px;text-align:center}
+.preview-empty .plate{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
   border:2px dashed rgba(30,16,22,.3);display:flex;align-items:center;justify-content:center;
   font-family:var(--display);direction:ltr;font-size:11px;letter-spacing:.14em;color:rgba(30,16,22,.62)}
-.receipt-empty p{font-size:14.5px;line-height:1.9;opacity:.92}
-.receipt-empty a{display:inline-block;margin-top:16px;background:var(--ink);color:var(--cream);
+.preview-empty p{font-size:14.5px;line-height:1.9;opacity:.92}
+.preview-empty a{display:inline-block;margin-top:16px;background:var(--ink);color:var(--cream);
   border-radius:999px;padding:12px 26px;font-weight:700;font-size:14px;transition:background .25s}
-.receipt-empty a:hover{background:var(--crimson)}
+.preview-empty a:hover{background:var(--crimson)}
 .rline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:11px 0;border-bottom:1px solid rgba(30,16,22,.1)}
 .rline .name{font-size:14.5px;font-weight:700;line-height:1.5}
 .rline .name .qty{font-family:var(--display);font-weight:400;direction:ltr;color:#8a670f}
 .rline .sub{font-size:12px;opacity:.8;line-height:1.6}
 .rline .amount{font-family:var(--display);direction:ltr;font-size:16px;white-space:nowrap}
-.receipt-totals{padding-top:16px;border-top:1px dashed rgba(30,16,22,.28);display:flex;flex-direction:column;gap:9px}
+.preview-totals{padding-top:16px;border-top:1px dashed rgba(30,16,22,.28);display:flex;flex-direction:column;gap:9px}
 .trow{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
 .trow span{opacity:.9}
 .trow b{font-family:var(--display);font-weight:400;direction:ltr;font-size:17px}
-.trow.grand{margin-top:6px;padding-top:14px;border-top:1px solid rgba(30,16,22,.16)}
-.trow.grand span{font-weight:700;font-size:16px;opacity:1}
-.trow.grand b{font-size:30px}
-.receipt-note{font-size:12px;line-height:1.8;opacity:.84;text-align:center;margin-top:14px}
-.receipt-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.preview-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .btn{border:0;border-radius:999px;padding:15px 20px;font-size:15px;font-weight:700;width:100%;
   display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .25s,transform .2s,opacity .25s}
 .btn:active{transform:scale(.98)}
-.btn-wa{background:var(--emerald);color:#fff}
-.btn-wa:hover{background:#0b4532}
-.btn-copy{background:transparent;color:var(--ink);border:1.5px solid rgba(30,16,22,.32)}
-.btn-copy:hover{border-color:var(--ink)}
+.btn-platforms{background:var(--emerald);color:#fff}
+.btn-platforms:hover{background:#0b4532}
 .btn-clear{background:transparent;color:var(--crimson);padding:8px;font-size:13.5px}
 .btn-clear:hover{text-decoration:underline}
 .btn:disabled{opacity:.38;cursor:default;transform:none}
 .btn:disabled:hover{background:var(--emerald)}
-.btn-copy:disabled:hover{background:transparent;border-color:rgba(30,16,22,.32)}
 .btn-clear:disabled:hover{text-decoration:none}
 @media(max-width:1020px){
   .builder-grid{grid-template-columns:1fr}
-  .receipt-wrap{position:static;order:2}
+  .preview-wrap{position:static;order:2}
   .builder{padding-bottom:118px}
 }
 
@@ -235,8 +227,6 @@ footer a{opacity:.94}footer a:hover{opacity:1}
 .drawer-row .stepper button{width:30px;height:30px;font-size:16px}
 .drawer-row .stepper output{min-width:24px;font-size:15px}
 .drawer-foot{padding:18px 22px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(30,16,22,.12)}
-.drawer-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.drawer-total b{font-family:var(--display);font-weight:400;font-size:26px;direction:ltr}
 .drawer-foot p{font-size:12px;opacity:.82;line-height:1.8;margin-bottom:14px}
 .drawer-cta{display:block;text-align:center;background:var(--ink);color:var(--cream);border-radius:999px;padding:14px;font-weight:700}
 .modal{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:20px;
@@ -275,7 +265,7 @@ footer a{opacity:.94}footer a:hover{opacity:1}
 /* ============================================================
    REDESIGN LAYER — professional pass (2026-12-22)
    Editorial chef's-counter: color-world category panels,
-   rich dish cards, dark luxe receipt, scroll/interaction motion.
+   rich dish cards, dark luxe preview, scroll/interaction motion.
    ============================================================ */
 
 /* ---------- HERO ---------- */
@@ -407,7 +397,6 @@ footer a{opacity:.94}footer a:hover{opacity:1}
 .row-meta{margin-top:12px;justify-content:space-between}
 .pieces{background:color-mix(in srgb,var(--row-color,var(--accent)) 14%,#fff);color:#483608;
   border-color:color-mix(in srgb,var(--row-color,var(--accent)) 38%,#fff);padding:5px 12px;font-size:11.5px}
-.row-price{font-size:24px}
 .row-foot{padding:14px 18px 18px;margin-top:14px;border-top:1px dashed rgba(30,16,22,.16)}
 .row-sub{display:block;min-height:19px;font-size:12.5px;margin-bottom:9px;transform:translateY(4px);transition:opacity .3s,transform .3s}
 .row.selected .row-sub{transform:none}
@@ -432,23 +421,22 @@ footer a{opacity:.94}footer a:hover{opacity:1}
   .row-thumb{grid-area:thumb;width:112px;height:100%;min-height:128px}
   .row-info{grid-area:info;padding:14px 14px 0}
   .row-names h4{font-size:17px}
-  .row-price{font-size:21px}
   .row-foot{grid-area:foot;padding:11px 14px 14px;margin-top:10px}
   .row .stepper{justify-content:space-between}
   .stepper button{width:48px;height:44px}
 }
 
-/* ---------- RECEIPT: dark luxe ticket ---------- */
-.receipt{background:linear-gradient(165deg,#271d04 0%,#1e1016 52%,#1e1016 100%);color:var(--cream);
+/* ---------- PREVIEW PANEL ---------- */
+.preview{background:linear-gradient(165deg,#271d04 0%,#1e1016 52%,#1e1016 100%);color:var(--cream);
   border:1px solid rgba(248,241,227,.22);border-radius:28px;padding:0;
   box-shadow:0 36px 76px rgba(0,0,0,.55),inset 0 1px 0 rgba(248,241,227,.16)}
-.receipt::before{height:7px;background:linear-gradient(90deg,var(--crimson),var(--accent),var(--golden),var(--emerald),var(--midnight))}
-.receipt-inner{padding:clamp(24px,3vw,32px)}
-.receipt-head{border-bottom:1px dashed rgba(248,241,227,.32);padding-bottom:20px;position:relative}
-.receipt-head .en{color:var(--peach)}
-.receipt-head h2{font-size:30px}
-.receipt-head p{opacity:.94;font-weight:700;color:#e6f1d0}
-.receipt-lines{padding:10px 0 2px}
+.preview::before{height:7px;background:linear-gradient(90deg,var(--crimson),var(--accent),var(--golden),var(--emerald),var(--midnight))}
+.preview-inner{padding:clamp(24px,3vw,32px)}
+.preview-head{border-bottom:1px dashed rgba(248,241,227,.32);padding-bottom:20px;position:relative}
+.preview-head .en{color:var(--peach)}
+.preview-head h2{font-size:30px}
+.preview-head p{opacity:.94;font-weight:700;color:#e6f1d0}
+.preview-lines{padding:10px 0 2px}
 .rline{border-bottom:1px solid rgba(248,241,227,.12);padding:13px 0}
 .rline.new{animation:lineIn .55s cubic-bezier(.2,1.2,.3,1) both}
 @keyframes lineIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -456,36 +444,20 @@ footer a{opacity:.94}footer a:hover{opacity:1}
 .rline .name .qty{color:var(--peach);font-size:16px}
 .rline .sub{opacity:.86}
 .rline .amount{font-size:18px}
-.receipt-empty .plate{border-color:rgba(248,241,227,.4);color:rgba(248,241,227,.85);width:76px;height:76px;font-size:12px}
-.receipt-empty a{background:var(--cream);color:var(--ink)}
-.receipt-empty a:hover{background:var(--accent);color:#fff}
-.receipt-totals{border-top:1px dashed rgba(248,241,227,.32);gap:11px;padding-top:18px}
+.preview-empty .plate{border-color:rgba(248,241,227,.4);color:rgba(248,241,227,.85);width:76px;height:76px;font-size:12px}
+.preview-empty a{background:var(--cream);color:var(--ink)}
+.preview-empty a:hover{background:var(--accent);color:#fff}
+.preview-totals{border-top:1px dashed rgba(248,241,227,.32);gap:11px;padding-top:18px}
 .trow{font-size:14.5px}
 .trow b{font-size:19px}
-.trow.grand{margin-top:8px;padding:16px;border:1px solid rgba(248,241,227,.2);border-radius:18px;
-  background:linear-gradient(140deg,rgba(194,145,22,.22),rgba(248,241,227,.05))}
-.trow.grand b{font-size:38px;color:#fff}
-.receipt-note{opacity:.9}
-.receipt-actions{gap:11px}
-.btn-wa{background:linear-gradient(140deg,#15825e,#0b4532);box-shadow:0 16px 34px rgba(15,90,65,.45)}
-.btn-wa:hover{background:linear-gradient(140deg,#18966c,#0d533c);transform:translateY(-2px)}
-.btn-copy{color:var(--cream);border-color:rgba(248,241,227,.42)}
-.btn-copy:hover{border-color:var(--cream);background:rgba(248,241,227,.08);transform:translateY(-2px)}
+.preview-actions{gap:11px}
+.btn-platforms{background:linear-gradient(140deg,#15825e,#0b4532);box-shadow:0 16px 34px rgba(15,90,65,.45)}
+.btn-platforms:hover{background:linear-gradient(140deg,#18966c,#0d533c);transform:translateY(-2px)}
 .btn-clear{color:#f0dde3}
 .btn-clear:hover{color:#f8f1e3}
 .btn:disabled{opacity:.34}
-.btn-wa:disabled:hover{background:linear-gradient(140deg,#15825e,#0b4532);transform:none}
-.btn-copy:disabled:hover{background:transparent;border-color:rgba(248,241,227,.42);transform:none}
-.receipt-perf{position:relative;height:22px;margin:2px 0 0}
-.receipt-perf::before{content:'';position:absolute;top:50%;left:26px;right:26px;border-top:2px dashed rgba(248,241,227,.3)}
-.receipt-perf i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#1e1016;
-  border:1px solid rgba(248,241,227,.22);transform:translateY(-50%)}
-.receipt-perf i:first-child{left:-13px}
-.receipt-perf i:last-child{right:-13px}
-.receipt-barcode{display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 0 22px;opacity:.85}
-.receipt-barcode i{display:block;height:30px;background:rgba(248,241,227,.85);border-radius:1px}
-.receipt-barcode span{font-family:var(--display);direction:ltr;font-size:10px;letter-spacing:.34em;margin-inline-start:12px;opacity:.9}
-@media(max-width:1020px){.builder-grid{grid-template-columns:1fr}.receipt-wrap{position:static}}
+.btn-platforms:disabled:hover{background:linear-gradient(140deg,#15825e,#0b4532);transform:none}
+@media(max-width:1020px){.builder-grid{grid-template-columns:minmax(0,1fr)}.builder-main,.preview-wrap{min-width:0}.preview-wrap{position:static;max-width:100%}}
 
 /* ---------- MOBILE BAR ---------- */
 .mobile-bar{background:linear-gradient(140deg,rgba(39,29,4,.97),rgba(30,16,22,.97));
@@ -534,7 +506,6 @@ footer a{opacity:.94}footer a:hover{opacity:1}
 .row-names h4{font-size:20px}
 .row-names .en{margin-top:4px;text-align:right}
 .row-meta{margin-top:14px;justify-content:flex-start;gap:12px}
-.row-price{font-size:25px}
 .row-foot{grid-area:foot;padding:0;margin-top:0;border-top:0;
   display:flex;flex-direction:column;align-items:stretch;gap:2px}
 .row-sub{min-height:20px;margin-bottom:8px;text-align:center}
@@ -545,7 +516,6 @@ footer a{opacity:.94}footer a:hover{opacity:1}
   .row-thumb{width:152px;height:122px;border-radius:16px}
   .row-check{top:20px;inset-inline-start:20px}
   .row-names h4{font-size:18px}
-  .row-price{font-size:22px}
 }
 @media(max-width:640px){
   .rows{gap:12px}
@@ -556,7 +526,6 @@ footer a{opacity:.94}footer a:hover{opacity:1}
   .row-info{padding:2px 0}
   .row-names h4{font-size:16.5px}
   .row-meta{margin-top:9px;gap:9px}
-  .row-price{font-size:20px}
   .row-foot{margin-top:11px;padding-top:11px;border-top:1px dashed rgba(30,16,22,.16);
     flex-direction:row;align-items:center;gap:12px}
   .row-sub{flex:1;min-height:0;margin-bottom:0;text-align:start}
@@ -617,6 +586,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 .flogo{display:inline-flex}
 .flogo img{height:76px;width:auto;display:block}
 @media(max-width:640px){.logo img{height:46px}.flogo img{height:64px}}
+.drawer-cta-alt{margin-top:10px;background:transparent;color:var(--ink);border:1.5px solid rgba(30,16,22,.28)}
 </style>
 </head>
 <body>
@@ -658,11 +628,11 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     <div class="hero-copy">
       <div class="kicker">Build Your Table</div>
       <h1>جهز سفرتك</h1>
-      <p class="lead">حدد عدد الأشخاص، أضف من المنيو، وأرسل السفرة مرة وحدة. كل تعديل هنا بيتحفظ وبيتزامن مع سفرتك في الموقع كله.</p>
+      <p class="lead">حدد عدد الأشخاص وعاين تشكيلتك وقطع كل فرد على مهلك. دي معاينة بس — الطلب والتوصيل من منصات التوصيل: كيتو، ديليفرو، نون، طلبات، وكريم.</p>
       <div class="hero-steps" aria-label="خطوات تجهيز السفرة">
         <a href="#peopleStep"><b>01</b> عدد الأشخاص</a>
         <a href="#dishesStep"><b>02</b> اختار الأصناف</a>
-        <a href="#receiptWrap"><b>03</b> راجع وابعت</a>
+        <a href="#previewWrap"><b>03</b> راجع المعاينة</a>
       </div>
       <div class="hero-stats" aria-label="ملخص سفرتك">
         <div class="stat"><b id="statPeople">2</b><span>أشخاص</span></div>
@@ -699,32 +669,29 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
         <div>
           <div class="section-kicker">Step 02 — Pick Your Dishes</div>
           <h2>اختار أصنافك</h2>
-          <p>زوّد ونقّص من كل كارت، وسفرتك والفاتورة بيتحدثوا في نفس اللحظة.</p>
+          <p>زوّد ونقّص من كل كارت، ومعاينة تشكيلتك بتتحدث في نفس اللحظة.</p>
         </div>
         <span class="line" aria-hidden="true"></span>
       </div>
       <div id="catList"></div>
     </div>
 
-    <aside class="receipt-wrap" id="receiptWrap" aria-label="فاتورة السفرة">
-      <div class="receipt reveal">
-        <div class="receipt-inner">
-        <div class="receipt-head">
+    <aside class="preview-wrap" id="previewWrap" aria-label="معاينة تشكيلتك">
+      <div class="preview reveal">
+        <div class="preview-inner">
+        <div class="preview-head">
           <div class="en">SUSHI CAGO</div>
-          <h2>فاتورة سفرتك</h2>
-          <p id="receiptPeople">لشخصين</p>
+          <h2>معاينة تشكيلتك</h2>
+          <p id="previewPeople">لشخصين</p>
         </div>
-        <div class="receipt-lines" id="receiptLines"></div>
-        <div class="receipt-totals" id="receiptTotals"></div>
-        <p class="receipt-note">الفرع يأكد معك السعر والتوصيل قبل تجهيز الطلب.</p>
-        <div class="receipt-actions">
-          <button class="btn btn-wa" id="waBtn" type="button">ابعت الطلب على واتساب</button>
-          <button class="btn btn-copy" id="copyBtn" type="button">انسخ الطلب</button>
-          <button class="btn btn-clear" id="clearBtn" type="button">امسح السفرة</button>
+        <div class="preview-lines" id="previewLines"></div>
+        <div class="preview-totals" id="previewTotals"></div>
+        <p class="preview-note">دي معاينة للتشكيلة بس. الطلب والتوصيل بيتموا من منصات التوصيل.</p>
+        <div class="preview-actions">
+          <a class="btn btn-platforms" href="branches.html#platforms">منصات التوصيل</a>
+          <button class="btn btn-clear" id="clearBtn" type="button">امسح الاختيارات</button>
         </div>
         </div>
-        <div class="receipt-perf" aria-hidden="true"><i></i><i></i></div>
-        <div class="receipt-barcode" aria-hidden="true"></div>
       </div>
     </aside>
   </div>
@@ -743,8 +710,8 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 </footer>
 
 <div class="mobile-bar" id="mobileBar">
-  <div class="mb-info"><b id="mbTitle">سفرتك فاضية</b><span id="mbSub">ضيف أصناف عشان تبدأ</span></div>
-  <a href="#receiptWrap" id="mbBtn">شوف الفاتورة</a>
+  <div class="mb-info"><b id="mbTitle">سفرتك فاضية</b><span id="mbSub">اختار أصناف عشان تبدأ</span></div>
+  <a href="#previewWrap" id="mbBtn">شوف المعاينة</a>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -756,9 +723,9 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
   </div>
   <div class="drawer-items" id="drawerItems"></div>
   <div class="drawer-foot">
-    <div class="drawer-total"><span>الإجمالي</span><b id="drawerTotal">0 ج</b></div>
     <p id="drawerMeta">لسه مفيش أصناف في سفرتك.</p>
-    <a class="drawer-cta" href="table.html">جهز سفرتك</a>
+    <a class="drawer-cta" href="table.html">عاين تشكيلتك</a>
+    <a class="drawer-cta drawer-cta-alt" href="branches.html#platforms">منصات التوصيل</a>
   </div>
 </aside>
 
@@ -805,7 +772,6 @@ function loadCart(){
 var cart=loadCart();
 function saveCart(){ try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(e){} }
 function cartCount(){ return Object.keys(cart.items).reduce(function(s,id){return s+cart.items[id];},0); }
-function cartTotal(){ return Object.keys(cart.items).reduce(function(s,id){return s+cart.items[id]*byId[id].price;},0); }
 function pieceNum(it){ var m=/(\d+)/.exec(it.pieces||''); return m?parseInt(m[1],10):0; }
 function cartPieces(){ return Object.keys(cart.items).reduce(function(s,id){return s+pieceNum(byId[id])*cart.items[id];},0); }
 function fmt(n){ return n.toLocaleString('en-US'); }
@@ -859,8 +825,7 @@ CATS.forEach(function(cat,ci){
           (it.pos?' style="object-position:'+it.pos+'"':'')+'></a>'+
         '<div class="row-info">'+
           '<div class="row-names"><h4><a href="item.html?id='+it.id+'">'+it.ar+'</a></h4><span class="en">'+it.en+'</span></div>'+
-          '<div class="row-meta"><span class="pieces">'+it.pieces+'</span>'+
-          '<span class="row-price">'+fmt(it.price)+' ج</span></div>'+
+          '<div class="row-meta"><span class="pieces">'+it.pieces+'</span></div>'+
         '</div>'+
         '<div class="row-foot">'+
           '<span class="row-sub" data-sub="'+it.id+'"></span>'+
@@ -917,7 +882,7 @@ function animateNum(el,key,to,format){
 /* ---------- RENDER ---------- */
 var cartCountEl=document.getElementById('cartCount');
 function renderAll(pop){
-  var n=cartCount(),pieces=cartPieces(),total=cartTotal();
+  var n=cartCount(),pieces=cartPieces();
 
   cartCountEl.textContent=n; cartCountEl.closest('.cart-btn').classList.toggle('has-items',n>0);
   if(pop && !reduced){ cartCountEl.classList.remove('pop'); void cartCountEl.offsetWidth; cartCountEl.classList.add('pop'); }
@@ -941,70 +906,54 @@ function renderAll(pop){
     if(row) row.classList.toggle('selected',q>0);
     document.querySelectorAll('[data-qty="'+it.id+'"]').forEach(function(o){o.textContent=q;});
     document.querySelectorAll('[data-sub="'+it.id+'"]').forEach(function(s){
-      s.textContent=q?('✓ في سفرتك ×'+q+' — إجمالي '+fmt(it.price*q)+' ج'):'';
+      s.textContent=q?('✓ في معاينتك ×'+q+(pieceNum(it)?' — إجمالي '+(pieceNum(it)*q)+' قطعة':'')):'';
     });
     document.querySelectorAll('[data-dec="'+it.id+'"]').forEach(function(b){b.disabled=q===0;});
     document.querySelectorAll('[data-inc="'+it.id+'"]').forEach(function(b){b.disabled=q>=20;});
   });
 
-  renderReceipt(n,pieces,total);
-  renderDrawer(n,pieces,total);
+  renderPreview(n,pieces);
+  renderDrawer(n,pieces);
 
   var bar=document.getElementById('mobileBar');
   document.getElementById('mbTitle').textContent=n?
-    (n+' صنف · '+pieces+' قطعة · '+fmt(total)+' ج') : 'سفرتك فاضية';
+    (n+' صنف · '+pieces+' قطعة') : 'سفرتك فاضية';
   document.getElementById('mbSub').textContent=n?
-    (peopleLabel(cart.people)+' · حوالي '+perPerson()+' قطعة للفرد') : 'ضيف أصناف عشان تبدأ';
-  document.getElementById('mbBtn').textContent=n?'شوف الفاتورة':'ابدأ الاختيار';
+    (peopleLabel(cart.people)+' · حوالي '+perPerson()+' قطعة للفرد') : 'اختار أصناف عشان تبدأ';
+  document.getElementById('mbBtn').textContent=n?'شوف المعاينة':'ابدأ الاختيار';
   bar.classList.toggle('show',window.scrollY>420);
 }
 
-var prevReceiptIds={};
-function renderReceipt(n,pieces,total){
-  document.getElementById('receiptPeople').textContent='سفرة '+peopleLabel(cart.people);
-  var lines=document.getElementById('receiptLines');
+var prevPreviewIds={};
+function renderPreview(n,pieces){
+  document.getElementById('previewPeople').textContent='سفرة '+peopleLabel(cart.people);
+  var lines=document.getElementById('previewLines');
   var ids=ITEMS.filter(function(it){return cart.items[it.id];}).map(function(it){return it.id;});
   if(!ids.length){
-    lines.innerHTML='<div class="receipt-empty"><div class="plate" aria-hidden="true">TABLE</div>'+
-      '<p>السفرة فاضية. أضف أصناف من القائمة،<br>أو شوف المنيو واختار على مهلك.</p>'+
+    lines.innerHTML='<div class="preview-empty"><div class="plate" aria-hidden="true">TABLE</div>'+
+      '<p>المعاينة فاضية. اختار أصناف من القائمة،<br>أو شوف المنيو واختار على مهلك.</p>'+
       '<a href="menu.html">شوف المنيو</a></div>';
   }else{
     lines.innerHTML=ids.map(function(id){
       var it=byId[id],q=cart.items[id],pn=pieceNum(it);
-      return '<div class="rline'+(prevReceiptIds[id]?'':' new')+'"><div>'+
+      return '<div class="rline'+(prevPreviewIds[id]?'':' new')+'"><div>'+
         '<div class="name"><span class="qty">'+q+'×</span> '+it.ar+'</div>'+
         '<div class="sub">'+catById[it.cat].ar+' · '+it.pieces+(pn?' · إجمالي '+(pn*q)+' قطعة':'')+'</div>'+
-        '</div><div class="amount">'+fmt(it.price*q)+' ج</div></div>';
+        '</div><div class="amount">×'+q+'</div></div>';
     }).join('');
   }
-  prevReceiptIds={}; ids.forEach(function(id){prevReceiptIds[id]=1;});
-  document.getElementById('receiptTotals').innerHTML=
+  prevPreviewIds={}; ids.forEach(function(id){prevPreviewIds[id]=1;});
+  document.getElementById('previewTotals').innerHTML=
     '<div class="trow"><span>عدد الأشخاص</span><b id="totPeople">'+cart.people+'</b></div>'+
     '<div class="trow"><span>إجمالي القطع</span><b id="totPieces">'+pieces+'</b></div>'+
     '<div class="trow"><span>قطع للفرد الواحد</span><b>'+(pieces?perPerson():'0')+'</b></div>'+
-    '<div class="trow grand"><span>الإجمالي</span><b id="totGrand">'+fmt(total)+' ج</b></div>';
+'';
   animateNum(document.getElementById('totPeople'),'totPeople',cart.people);
   animateNum(document.getElementById('totPieces'),'totPieces',pieces);
-  animateNum(document.getElementById('totGrand'),'totGrand',total,function(v){return fmt(Math.round(v))+' ج';});
-  document.getElementById('waBtn').disabled=!n;
-  document.getElementById('copyBtn').disabled=!n;
   document.getElementById('clearBtn').disabled=!n;
 }
 
-/* ---------- ORDER TEXT / ACTIONS ---------- */
-function orderText(){
-  var lines=['طلب سفرة من Sushi Cago','عدد الأشخاص: '+cart.people,''];
-  ITEMS.forEach(function(it){
-    var q=cart.items[it.id]; if(!q) return;
-    var pn=pieceNum(it);
-    lines.push(q+'× '+it.ar+' ('+it.pieces+(pn?'، إجمالي '+(pn*q)+' قطعة':'')+') — '+fmt(it.price*q)+' ج');
-  });
-  lines.push('');
-  lines.push('إجمالي القطع: '+cartPieces()+' (حوالي '+perPerson()+' قطعة للفرد)');
-  lines.push('الإجمالي: '+fmt(cartTotal())+' ج');
-  return lines.join('\n');
-}
-
+/* ---------- CLEAR SELECTION ---------- */
 var toastEl=document.getElementById('toast'),toastTimer=null;
 function toast(msg){
   toastEl.textContent=msg; toastEl.classList.add('show');
@@ -1042,53 +991,23 @@ modalOk.addEventListener('click',function(){
 });
 modalCancel.addEventListener('click',closeModal);
 
-document.getElementById('waBtn').addEventListener('click',function(){
-  if(!cartCount()) return;
-  openModal({
-    kicker:'WHATSAPP',
-    title:'طلبك جاهز للإرسال',
-    text:'إرسال واتساب هيتفعل أول ما الرقم المعتمد يتوصل. لحد وقتها سفرتك محفوظة هنا، وتقدر تنسخ الطلب وتبعته بنفسك.',
-    ok:'انسخ الطلب',cancel:'تمام',
-    onOk:function(){ copyOrder(); }
-  });
-});
-
-function copyOrder(){
-  var text=orderText();
-  function done(){ toast('اتنسخ الطلب، الصقه في أي مكان ✓'); }
-  function fallback(){
-    var ta=document.createElement('textarea');
-    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); done(); }
-    catch(e){ toast('النسخ ما اشتغلش، جرّب تاني'); }
-    ta.remove();
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,fallback);
-  }else fallback();
-}
-document.getElementById('copyBtn').addEventListener('click',function(){
-  if(cartCount()) copyOrder();
-});
-
 document.getElementById('clearBtn').addEventListener('click',function(){
   if(!cartCount()) return;
   openModal({
     kicker:'CLEAR TABLE',danger:true,
-    title:'تمسح السفرة كلها؟',
+    title:'تمسح الاختيارات كلها؟',
     text:'كل الأصناف المختارة هتتشال من سفرتك، وعدد الأشخاص هيفضل زي ما هو.',
-    ok:'امسح السفرة',cancel:'خليها',
+    ok:'امسح الاختيارات',cancel:'خليها',
     onOk:function(){
       cart.items={}; saveCart(); renderAll(false);
-      toast('السفرة اتمسحت، ابدأ من جديد');
+      toast('الاختيارات اتمسحت، ابدأ من جديد');
     }
   });
 });
 
 /* ---------- DRAWER ---------- */
 var drawer=document.getElementById('drawer');
-function renderDrawer(n,pieces,total){
+function renderDrawer(n,pieces){
   var box=document.getElementById('drawerItems');
   var ids=ITEMS.filter(function(it){return cart.items[it.id];}).map(function(it){return it.id;});
   if(!ids.length){
@@ -1098,7 +1017,7 @@ function renderDrawer(n,pieces,total){
       var it=byId[id],q=cart.items[id];
       return '<div class="drawer-row">'+
         '<img src="'+it.img+'" alt="">'+
-        '<div><h4>'+it.ar+'</h4><div class="meta">'+it.pieces+' · '+fmt(it.price*q)+' ج</div></div>'+
+        '<div><h4>'+it.ar+'</h4><div class="meta">'+it.pieces+' · ×'+q+'</div></div>'+
         '<span class="stepper">'+
           '<button type="button" data-cart-dec="'+id+'" aria-label="تقليل '+it.ar+'">−</button>'+
           '<output>'+q+'</output>'+
@@ -1106,7 +1025,6 @@ function renderDrawer(n,pieces,total){
         '</span></div>';
     }).join('');
   }
-  document.getElementById('drawerTotal').textContent=fmt(total)+' ج';
   document.getElementById('drawerMeta').textContent=n?
     (n+' صنف في سفرتك'+(pieces?' · حوالي '+pieces+' قطعة':'')+' '+peopleLabel(cart.people)+'.') :
     'لسه مفيش أصناف في سفرتك.';
@@ -1152,7 +1070,7 @@ window.addEventListener('scroll',function(){
 onScrollFrame();
 document.getElementById('mbBtn').addEventListener('click',function(e){
   e.preventDefault();
-  document.getElementById('receiptWrap').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+  document.getElementById('previewWrap').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
 });
 
 var rev=new IntersectionObserver(function(entries){
@@ -1171,11 +1089,6 @@ window.addEventListener('storage',function(e){
   if(e.key===KEY){ cart=loadCart(); renderAll(false); }
 });
 
-(function(){
-  var bc=document.querySelector('.receipt-barcode'); if(!bc) return;
-  var widths=[3,1,2,1,4,1,1,3,2,2,1,4,1,2,3,1,1,2,4,1,3,1,2,1,1,4,2,1,3,2];
-  bc.innerHTML=widths.map(function(w){return '<i style="width:'+w+'px"></i>';}).join('')+'<span>SUSHI CAGO</span>';
-})();
 
 renderAll(false);
 })();

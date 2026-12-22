@@ -255,8 +255,6 @@ footer a{opacity:.94}footer a:hover{opacity:1}
 .stepper button:hover{background:rgba(30,16,22,.08)}
 .stepper output{min-width:26px;text-align:center;font-family:var(--display);font-size:15px;direction:ltr}
 .drawer-foot{padding:18px 22px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(30,16,22,.12)}
-.drawer-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.drawer-total b{font-family:var(--display);font-weight:400;font-size:26px;direction:ltr}
 .drawer-foot p{font-size:12px;opacity:.82;line-height:1.8;margin-bottom:14px}
 .drawer-cta{display:block;text-align:center;background:var(--ink);color:var(--cream);border-radius:999px;padding:14px;font-weight:700}
 .toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;z-index:99;transform:translate(-50%,80px);
@@ -327,6 +325,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 .flogo{display:inline-flex}
 .flogo img{height:76px;width:auto;display:block}
 @media(max-width:640px){.logo img{height:46px}.flogo img{height:64px}}
+.drawer-cta-alt{margin-top:10px;background:transparent;color:var(--ink);border:1.5px solid rgba(30,16,22,.28)}
 </style>
 </head>
 <body>
@@ -368,7 +367,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
     <div class="hero-copy">
       <div class="kicker">Share It</div>
       <h1>بوكسات<br>المشاركة</h1>
-      <p class="lead">بوكسات مشاركة للبيت: افتح البوكس، وزّع على الكل، واستانس. جهّز سفرتك وأرسلها مرة وحدة.</p>
+      <p class="lead">بوكسات مشاركة للبيت: افتح البوكس، وزّع على الكل، واستانس. عاين تشكيلتك، والطلب والتوصيل من منصات التوصيل.</p>
       <div class="hero-cta">
         <a class="btn btn-cream" href="#occasions">شوف المناسبات</a>
         <a class="btn btn-ghost" href="table.html">جهز سفرتك</a>
@@ -400,10 +399,10 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
         <div class="evening-facts">
           <span class="fact"><b>12</b> قطعة</span>
           <span class="fact">تكفي <b>2–3</b> أشخاص</span>
-          <span class="fact"><b>549 ج</b></span>
+          <span class="fact">للمشاركة على سفرة وحدة</span>
         </div>
         <div class="evening-cta">
-          <button class="btn btn-add" type="button" data-add-combo="evening">ضيف البوكس لسفرتي</button>
+          <button class="btn btn-add" type="button" data-add-combo="evening">عاين البوكس في سفرتي</button>
           <a class="btn btn-ghost" href="item.html?id=cago-box">شوف تفاصيل البوكس</a>
         </div>
       </div>
@@ -414,7 +413,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
       <div>
         <div class="kicker">Pick Your Occasion</div>
         <h2>اختار مناسبتك</h2>
-        <p>ثلاث تشكيلات جاهزة من أصناف المنيو، ضيفها لسفرتك بضغطة وحدة وعدّلها بعدين على مزاجك.</p>
+        <p>ثلاث تشكيلات مقترحة من أصناف المنيو، عاينها في سفرتك وعدّلها على مزاجك — والطلب والتوصيل من منصات التوصيل.</p>
       </div>
       <span class="line" aria-hidden="true"></span>
     </div>
@@ -425,10 +424,10 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
       <span class="closing-word" aria-hidden="true">TOGETHER</span>
       <div class="kicker">One Table</div>
       <h2>السفرة أحلى<br>وهي متشاركة</h2>
-      <p>ضيف تشكيلة مناسبتك، راجع القطع على كل فرد، وابعت الطلب مرة وحدة من صفحة جهز سفرتك.</p>
+      <p>عاين تشكيلة مناسبتك وراجع القطع على كل فرد، وبعدين اطلب من منصة التوصيل اللي تناسبك.</p>
       <div class="closing-cta">
         <a class="btn btn-cream" href="table.html">جهز سفرتك</a>
-        <a class="btn btn-ghost" href="menu.html">شوف المنيو كله</a>
+        <a class="btn btn-ghost" href="branches.html#platforms">منصات التوصيل</a>
       </div>
     </section>
 
@@ -456,9 +455,9 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
   </div>
   <div class="drawer-items" id="drawerItems"></div>
   <div class="drawer-foot">
-    <div class="drawer-total"><span>الإجمالي</span><b id="drawerTotal">0 ج</b></div>
     <p id="drawerMeta">لسه مفيش أصناف في سفرتك.</p>
-    <a class="drawer-cta" href="table.html">جهز سفرتك</a>
+    <a class="drawer-cta" href="table.html">عاين تشكيلتك</a>
+    <a class="drawer-cta drawer-cta-alt" href="branches.html#platforms">منصات التوصيل</a>
   </div>
 </aside>
 
@@ -499,12 +498,11 @@ OCCASIONS.forEach(function(o){COMBOS[o.id]={title:'تشكيلة '+o.title,people
 function pieceNum(it){ var m=/(\d+)/.exec(it.pieces||''); return m?parseInt(m[1],10):0; }
 function fmt(n){ return n.toLocaleString('en-US'); }
 function comboPieces(items){ return items.reduce(function(s,p){return s+pieceNum(byId[p[0]])*p[1];},0); }
-function comboTotal(items){ return items.reduce(function(s,p){return s+byId[p[0]].price*p[1];},0); }
 
 /* ---------- BUILD: OCCASION PANELS ---------- */
 var occList=document.getElementById('occList');
 OCCASIONS.forEach(function(o){
-  var pieces=comboPieces(o.items),total=comboTotal(o.items);
+  var pieces=comboPieces(o.items);
   var sec=document.createElement('section');
   sec.className='occ reveal'; sec.setAttribute('aria-label','مناسبة '+o.title);
   sec.style.background=o.bg;
@@ -524,21 +522,20 @@ OCCASIONS.forEach(function(o){
             '<img class="'+it.fit+'" src="'+it.img+'" alt="" loading="lazy" decoding="async"'+
               (it.pos?' style="object-position:'+it.pos+'"':'')+'>'+
             '<div><h4><a href="item.html?id='+it.id+'">'+it.ar+'</a></h4>'+
-            '<div class="meta">'+it.pieces+' · '+fmt(it.price)+' ج</div></div>'+
-            '<span class="qty">'+p[1]+'×<small>'+fmt(it.price*p[1])+' ج</small></span>'+
+            '<div class="meta">'+it.pieces+'</div></div>'+
+            '<span class="qty">'+p[1]+'×</span>'+
           '</div>';
         }).join('')+
         '<div class="combo-foot">'+
           '<span>'+o.peopleLabel+'</span>'+
           '<span><b>'+pieces+'</b> قطعة سوشي</span>'+
-          '<span class="total">إجمالي التشكيلة <b>'+fmt(total)+' ج</b></span>'+
         '</div>'+
       '</div>'+
       '<div class="occ-cta">'+
-        '<button class="btn btn-add" type="button" data-add-combo="'+o.id+'">ضيف التشكيلة لسفرتي</button>'+
-        '<a class="btn btn-ghost" href="table.html">عدّلها في جهز سفرتك</a>'+
+        '<button class="btn btn-add" type="button" data-add-combo="'+o.id+'">عاين التشكيلة في سفرتي</button>'+
+        '<a class="btn btn-ghost" href="table.html">عدّل المعاينة في جهز سفرتك</a>'+
       '</div>'+
-      '<p class="occ-note" style="margin-top:14px">الإضافة بتظبط عدد الأشخاص على '+o.people+'، وتقدر تغيّره في أي وقت من صفحة سفرتك.</p>'+
+      '<p class="occ-note" style="margin-top:14px">المعاينة بتظبط عدد الأشخاص على '+o.people+'، وتقدر تغيّره في أي وقت من صفحة سفرتك.</p>'+
     '</div>';
   occList.appendChild(sec);
 });
@@ -563,7 +560,6 @@ function loadCart(){
 var cart=loadCart();
 function saveCart(){ try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(e){} }
 function cartCount(){ return Object.keys(cart.items).reduce(function(s,id){return s+cart.items[id];},0); }
-function cartTotal(){ return Object.keys(cart.items).reduce(function(s,id){return s+cart.items[id]*byId[id].price;},0); }
 function cartPieces(){ return Object.keys(cart.items).reduce(function(s,id){return s+pieceNum(byId[id])*cart.items[id];},0); }
 function peopleLabel(n){
   if(n===1) return 'لشخص واحد';
@@ -579,20 +575,20 @@ function toast(msg){
 }
 
 function renderAll(pop){
-  var n=cartCount(),pieces=cartPieces(),total=cartTotal();
+  var n=cartCount(),pieces=cartPieces();
   var cc=document.getElementById('cartCount');
   cc.textContent=n; cc.closest('.cart-btn').classList.toggle('has-items',n>0);
   if(pop && !reduced){ cc.classList.remove('pop'); void cc.offsetWidth; cc.classList.add('pop'); }
   var box=document.getElementById('drawerItems');
   var ids=ITEMS.filter(function(it){return cart.items[it.id];}).map(function(it){return it.id;});
   if(!ids.length){
-    box.innerHTML='<p class="drawer-empty">السفرة فاضية لسه.<br>ضيف تشكيلة مناسبة من الصفحة دي وابدأ.</p>';
+    box.innerHTML='<p class="drawer-empty">السفرة فاضية لسه.<br>عاين تشكيلة مناسبة من الصفحة دي وابدأ.</p>';
   }else{
     box.innerHTML=ids.map(function(id){
       var it=byId[id],q=cart.items[id];
       return '<div class="drawer-row">'+
         '<img src="'+it.img+'" alt="">'+
-        '<div><h4>'+it.ar+'</h4><div class="meta">'+it.pieces+' · '+fmt(it.price*q)+' ج</div></div>'+
+        '<div><h4>'+it.ar+'</h4><div class="meta">'+it.pieces+' · ×'+q+'</div></div>'+
         '<span class="stepper">'+
           '<button type="button" data-cart-dec="'+id+'" aria-label="تقليل '+it.ar+'">−</button>'+
           '<output>'+q+'</output>'+
@@ -600,7 +596,6 @@ function renderAll(pop){
         '</span></div>';
     }).join('');
   }
-  document.getElementById('drawerTotal').textContent=fmt(total)+' ج';
   document.getElementById('drawerMeta').textContent=n?
     (n+' صنف في سفرتك'+(pieces?' · حوالي '+pieces+' قطعة':'')+' '+peopleLabel(cart.people)+'.') :
     'لسه مفيش أصناف في سفرتك.';
@@ -626,9 +621,9 @@ document.addEventListener('click',function(e){
   });
   cart.people=clampPeople(combo.people);
   saveCart(); renderAll(true);
-  toast('اتضافت '+combo.title+' لسفرتك ✓');
+  toast('بقت '+combo.title+' في معاينتك ✓');
   if(!btn.dataset.orig) btn.dataset.orig=btn.textContent;
-  btn.textContent='اتضافت لسفرتك ✓';
+  btn.textContent='بقت في معاينتك ✓';
   btn.classList.add('done');
   clearTimeout(btn._t);
   btn._t=setTimeout(function(){
