@@ -2,20 +2,20 @@
    الأصناف الأربعة الأصلية من جرد الموقع الأصلي أولًا في كل تصنيف،
    وباقي الأصناف والأسعار placeholders لحد ما توصل الداتا الحقيقية. */
 window.SC_CATS=[
- {id:'boxes',ar:'بوكسات',en:'BOXES',word:'BOXES',color:'#e85d26',
-  bg:['#c94a1c','#8e1224','#4a0712'],sectionBg:['#7d1020','#2a050c'],
+ {id:'boxes',ar:'بوكسات',en:'BOXES',word:'BOXES',color:'#c29116',
+  bg:['#a57b12','#5a223d','#2e111f'],sectionBg:['#501e35','#1b0a12'],
   desc:'بوكسات مشاركة جاهزة للسفرة: افتح، وزّع على الكل، واستانس.'},
- {id:'rolls',ar:'رولز',en:'ROLLS',word:'ROLLS',color:'#ff8a4c',
-  bg:['#d96a24','#a83c14','#38150a'],sectionBg:['#a83c14','#2b0f06'],
+ {id:'rolls',ar:'رولز',en:'ROLLS',word:'ROLLS',color:'#d39e17',
+  bg:['#b68814','#87650f','#302405'],sectionBg:['#87650f','#231a04'],
   desc:'رولز مقرمشة وكلاسيكية، من الأتلانتا دايناميت لحد الميدنايت.'},
- {id:'noodles',ar:'نودلز',en:'NOODLES',word:'NOODLES',color:'#e8b64c',
-  bg:['#c98f1d','#8a5f0c','#2e2004'],sectionBg:['#7c560c','#241a04'],
+ {id:'noodles',ar:'نودلز',en:'NOODLES',word:'NOODLES',color:'#f2c84b',
+  bg:['#778a2b','#627224','#21260c'],sectionBg:['#596721','#1a1e0a'],
   desc:'نودلز مقلية على النار بالخضار، تكمل السفرة جنب السوشي.'},
- {id:'poke',ar:'بوكي',en:'POKE',word:'POKE',color:'#3ecf8e',
-  bg:['#12855c','#0c4a34','#04231a'],sectionBg:['#0c4a34','#041f15'],
+ {id:'poke',ar:'بوكي',en:'POKE',word:'POKE',color:'#c9d464',
+  bg:['#15825e','#0c4a35','#052218'],sectionBg:['#0c4a35','#051e16'],
   desc:'بولات بوكي طازجة بالتونة والسلمون والخضار والفواكه. بوكي يناسب الكشتة.'},
- {id:'sides',ar:'أطباق جانبية',en:'SIDES',word:'SIDES',color:'#9a94e8',
-  bg:['#4a4685','#2d2a4a','#14122c'],sectionBg:['#2d2a4a','#100f22'],
+ {id:'sides',ar:'أطباق جانبية',en:'SIDES',word:'SIDES',color:'#e6f1d0',
+  bg:['#7d2f54','#4b2939','#260e1a'],sectionBg:['#4b2939','#1e0b14'],
   desc:'إضافات صغيرة تفتح النفس وتكمل الطلب.'}
 ];
 window.SC_ITEMS=[
