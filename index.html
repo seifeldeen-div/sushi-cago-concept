@@ -393,7 +393,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
       <p class="lead">اسكرول على مهلك وشوف القطع وهي بتتفتح، والصوص والتوبيكو بيكملوا اللوحة لحد آخر قطعة.</p>
     </div>
     <div class="craft-stage" id="craftStage">
-      <video id="revealVideo" src="assets/video/reveal.mp4" poster="assets/video/reveal-poster.webp"
+      <video id="revealVideo" src="assets/video/reveal-3s.mp4" poster="assets/video/reveal-poster.webp"
         muted playsinline preload="auto" disablepictureinpicture
         aria-label="فيديو رول سوشي بيتقطع ويتفتح مع السكرول"></video>
     </div>
@@ -831,7 +831,7 @@ if(hasGsap && window.ScrollTrigger && !reduced){
     });
     ScrollTrigger.create({
       trigger:'#storyPin',start:'top top',
-      end:function(){ return '+='+(window.innerWidth<820?1050:1400); },
+      end:function(){ return '+='+(window.innerWidth<820?700:900); },
       scrub:0.35,pin:true,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:1,
       onUpdate:function(self){ queueScrub(self.progress); },
       onRefresh:function(self){ queueScrub(self.progress); }
