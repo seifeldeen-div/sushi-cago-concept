@@ -14,8 +14,8 @@
 <link rel="preload" as="image" href="assets/img/menu-poke.webp">
 <style>
 :root{
-  --cream:#f8f1e3;--ink:#2a1620;--dark:#2f0f1d;--paper:#f3e7cf;
-  --salmon:#a57b12;--crimson:#4b1a2e;--emerald:#0f5a43;--golden:#5f6e1f;--midnight:#2f0f1d;
+  --cream:#f8f1e3;--ink:#2a1620;--dark:#471c30;--paper:#f3e7cf;
+  --salmon:#a57b12;--crimson:#6d2a44;--emerald:#177a5b;--golden:#5f6e1f;--midnight:#471c30;
   --accent:#9a7413;--peach:#f0dde3;
   --display:'Anton',sans-serif;--body:'IBM Plex Sans Arabic',system-ui,sans-serif;
   --pad:clamp(20px,4.5vw,64px);--nav-h:68px;
@@ -31,7 +31,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- NAV (موحد) ---------- */
 nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
-  padding:0 var(--pad);color:var(--cream);background:#1e1016;box-shadow:0 1px 0 rgba(248,241,227,.08)}
+  padding:0 var(--pad);color:var(--cream);background:#331824;box-shadow:0 1px 0 rgba(248,241,227,.08)}
 .logo{font-family:var(--display);font-size:19px;letter-spacing:.08em;direction:ltr;line-height:1}
 .logo small{display:block;font-family:var(--body);font-size:11px;font-weight:400;letter-spacing:0;direction:rtl;text-align:right;opacity:.88;margin-top:3px}
 .nav-links{display:flex;gap:15px;font-size:13px}
@@ -72,7 +72,7 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
 .hero{position:relative;overflow:hidden;padding:calc(var(--nav-h) + clamp(34px,5.5vh,64px)) var(--pad) clamp(56px,8vh,92px);
   background:
     radial-gradient(ellipse 58% 52% at 16% 28%,rgba(211,158,23,.34) 0%,transparent 62%),
-    radial-gradient(ellipse 110% 95% at 50% 28%,#a57b12 0%,#5a223d 55%,#290f1b 100%)}
+    radial-gradient(ellipse 110% 95% at 50% 28%,#a57b12 0%,#7d3552 55%,#290f1b 100%)}
 .hero::after{content:'';position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse 92% 74% at 50% 42%,transparent 54%,rgba(0,0,0,.32) 100%)}
 .hero-word{position:absolute;top:3%;left:50%;direction:ltr;white-space:nowrap;
@@ -131,7 +131,7 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
 
 /* ---------- EVENING BOX ---------- */
 .evening{position:relative;overflow:hidden;border-radius:34px;border:1px solid rgba(248,241,227,.18);
-  background:linear-gradient(150deg,#501e35 0%,#270f1a 58%,#13070c 100%);
+  background:linear-gradient(150deg,#71304c 0%,#3d182a 58%,#13070c 100%);
   box-shadow:0 34px 74px rgba(0,0,0,.46),inset 0 1px 0 rgba(248,241,227,.14);
   display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(300px,.95fr);
   margin-bottom:clamp(56px,8vh,84px)}
@@ -147,7 +147,7 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
 .evening-copy .lead{font-size:16px;line-height:2;margin-top:16px;max-width:480px}
 .evening-facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .fact{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
-  border:1px solid rgba(248,241,227,.34);background:rgba(30,16,22,.32);font-size:13px;font-weight:700}
+  border:1px solid rgba(248,241,227,.34);background:rgba(51,24,36,.32);font-size:13px;font-weight:700}
 .fact b{font-family:var(--display);font-weight:400;direction:ltr;font-size:15px;color:var(--peach)}
 .evening-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 @media(max-width:900px){
@@ -177,7 +177,7 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
 .occ-copy h3{font-size:clamp(34px,4.4vw,54px);font-weight:700;line-height:1.18;margin-top:14px}
 .occ-copy .lead{font-size:15.5px;line-height:1.95;margin-top:12px;max-width:500px}
 .combo{margin-top:24px;border:1px solid rgba(248,241,227,.24);border-radius:22px;overflow:hidden;
-  background:rgba(30,16,22,.34);box-shadow:inset 0 1px 0 rgba(248,241,227,.12)}
+  background:rgba(51,24,36,.34);box-shadow:inset 0 1px 0 rgba(248,241,227,.12)}
 .combo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;
   padding:14px 18px;border-bottom:1px dashed rgba(248,241,227,.28);font-size:13px;font-weight:700}
 .combo-head .en{font-family:var(--display);direction:ltr;letter-spacing:.22em;font-size:11px;opacity:.9}
@@ -211,7 +211,7 @@ nav.main-nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);disp
   border:1px solid rgba(248,241,227,.18);
   background:
     radial-gradient(ellipse 56% 70% at 50% 0%,rgba(194,145,22,.34) 0%,transparent 64%),
-    linear-gradient(160deg,#270f1a 0%,#10060b 70%);
+    linear-gradient(160deg,#3d182a 0%,#10060b 70%);
   box-shadow:0 34px 74px rgba(0,0,0,.46)}
 .closing-word{position:absolute;top:6px;left:50%;transform:translateX(-50%);direction:ltr;white-space:nowrap;
   font-family:var(--display);font-size:clamp(90px,15vw,210px);line-height:.95;color:rgba(248,241,227,.09);pointer-events:none}
@@ -266,7 +266,7 @@ footer a{opacity:.94}footer a:hover{opacity:1}
 .mnav{display:none}
 @media(max-width:1120px){
   .mnav-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-    width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid rgba(30,16,22,.14);
+    width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid rgba(51,24,36,.14);
     background:var(--cream);box-shadow:0 6px 18px rgba(0,0,0,.30);transition:transform .22s,box-shadow .22s}
   .mnav-btn:hover{transform:translateY(-1px);background:#f8f1e3;box-shadow:0 9px 24px rgba(0,0,0,.36)}
   .mnav-btn:active{transform:scale(.95)}
@@ -283,7 +283,7 @@ footer a{opacity:.94}footer a:hover{opacity:1}
   .mnav-head{position:relative;display:flex;align-items:center;justify-content:space-between}
   .mnav-logo{font-family:var(--display);font-size:19px;letter-spacing:.08em;direction:ltr;line-height:1;color:var(--cream)}
   .mnav-logo small{display:block;font-family:var(--body);font-size:10.5px;font-weight:400;letter-spacing:0;direction:rtl;text-align:right;opacity:.75;margin-top:3px}
-  .mnav-close{position:relative;width:48px;height:48px;flex:none;border-radius:50%;border:1.5px solid rgba(30,16,22,.14);
+  .mnav-close{position:relative;width:48px;height:48px;flex:none;border-radius:50%;border:1.5px solid rgba(51,24,36,.14);
     background:var(--cream);box-shadow:0 6px 18px rgba(0,0,0,.30);transition:transform .22s}
   .mnav-close:active{transform:scale(.95)}
   .mnav-close span{position:absolute;top:50%;left:50%;width:19px;height:2.4px;border-radius:2px;background:var(--ink)}
@@ -310,7 +310,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 
 /* Cago identity logo */
 .logo,.mnav-logo{display:inline-flex;align-items:center}
-.logo img{height:54px;width:auto;display:block;filter:drop-shadow(0 2px 8px rgba(47,15,29,.45))}
+.logo img{height:54px;width:auto;display:block;filter:drop-shadow(0 2px 8px rgba(71,28,48,.45))}
 .mnav-logo img{height:64px;width:auto;display:block}
 .flogo{display:inline-flex}
 .flogo img{height:76px;width:auto;display:block}
@@ -331,7 +331,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
   <div class="nav-actions"><button class="mnav-btn" id="mnavBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="قائمة التنقل" aria-hidden="true" style="--mnav-bg:linear-gradient(160deg,#5a223d,#2e111f);--mnav-accent:#f0dde3">
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="قائمة التنقل" aria-hidden="true" style="--mnav-bg:linear-gradient(160deg,#7d3552,#451d31);--mnav-accent:#f0dde3">
   <div class="mnav-ghost" aria-hidden="true">SHARE</div>
   <div class="mnav-head">
     <a class="mnav-logo" href="index.html"><img src="assets/img/logo.png" alt="Sushi Cago — سوشي كاجو"></a>
@@ -442,7 +442,7 @@ var OCCASIONS=[
   {id:'movie',no:'01 / 03',kicker:'Movie Night',word:'MOVIE',
    title:'سهرة فيلم',lead:'بوكس واحد ومعه نودلز، وإيدامامي يتقرمش على جنب. تشكيلة خفيفة تكفيك انت واتنين قدام الشاشة من غير ما تقوم من مكانك.',
    img:'assets/img/plate-midnight.webp',imgFit:'contain',imgAlt:'ميدنايت رول بالنوري الأسود والسمسم',
-   bg:'linear-gradient(150deg,#4b2939 0%,#2f121f 58%,#1a0a11 100%)',kickerColor:'#e6f1d0',
+   bg:'linear-gradient(150deg,#6a3a50 0%,#471d31 58%,#301624 100%)',kickerColor:'#e6f1d0',
    people:3,peopleLabel:'تكفي 2–3 أشخاص',
    items:[['cago-box',1],['noodles',1],['edamame',1]]},
   {id:'friends',no:'02 / 03',kicker:'With The Crew',word:'FRIENDS',
@@ -454,7 +454,7 @@ var OCCASIONS=[
   {id:'work',no:'03 / 03',kicker:'Work Lunch',word:'LUNCH',
    title:'غدا الدوام',lead:'تشكيلة من كل قسم: بوكي طازج ورول خفيف وميسو دافية. غدا متوازن يشبع من غير ما يتقل عليك باقي اليوم.',
    img:'assets/img/menu-poke.webp',imgFit:'cover',imgAlt:'بول بوكي بالتونة والسلمون والخضار',
-   bg:'linear-gradient(150deg,#0f5a41 0%,#0a3a2a 58%,#051f16 100%)',kickerColor:'#e6f1d0',
+   bg:'linear-gradient(150deg,#17785a 0%,#0a3a2a 58%,#051f16 100%)',kickerColor:'#e6f1d0',
    people:2,peopleLabel:'تكفي شخصين',
    items:[['tuna-poke',1],['avocado-roll',1],['miso',1],['seaweed-salad',1]]}
 ];
